@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf5" />
+    <title>COLLABSPACE · Private team workspace</title>
+    <style>
+      *{box-sizing:border-box}:root{--paper:#fdfbf5;--ink:#1b1b1f;--muted:#6b6b76;--purple:#7c5cff;--yellow:#ffd84d;--green:#15803d}
+      body{margin:0;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--paper);background-image:radial-gradient(#d9d4c5 1.1px,transparent 1.1px);background-size:24px 24px}
+      nav{display:flex;align-items:center;justify-content:space-between;padding:22px 6vw;gap:16px}.nav-actions{display:flex;gap:12px;align-items:center}.logo{font-weight:900;font-size:1.4rem;letter-spacing:-.04em}.logo i{display:inline-block;width:15px;height:15px;margin-right:8px;border-radius:4px;background:var(--purple);transform:rotate(12deg)}a{color:inherit}.btn{display:inline-block;padding:12px 20px;border:2px solid var(--ink);border-radius:11px;background:var(--ink);color:white;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--purple)}.btn.light{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+      .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;padding:48px 6vw 76px}.tag{display:inline-block;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}h1{margin:20px 0;font-size:clamp(2.7rem,6vw,5.2rem);line-height:.98;letter-spacing:-.075em}.highlight{background:linear-gradient(transparent 61%,var(--yellow) 61%)}.intro{max-width:57ch;color:var(--muted);font-size:1.08rem;line-height:1.65}.actions{display:flex;flex-wrap:wrap;gap:13px;margin:24px 0}.fine{color:var(--muted);font-size:.88rem;line-height:1.55}.board{position:relative;min-height:350px;padding:22px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:10px 10px 0 var(--ink);overflow:hidden}.toolbar{display:flex;gap:8px;margin-bottom:18px}.dot{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow)}.card{position:absolute;display:grid;place-items:center;padding:14px;border:3px solid var(--ink);border-radius:10px;background:#fff6bf;font-weight:800;text-align:center;box-shadow:5px 5px 0 var(--ink)}.c1{left:9%;top:24%;width:145px;height:100px;transform:rotate(-4deg)}.c2{right:9%;top:27%;width:155px;height:88px;background:#d9f7e4;transform:rotate(3deg)}.c3{left:33%;bottom:13%;width:190px;height:95px;background:#e7e0ff;transform:rotate(-2deg)}.connector{position:absolute;width:34%;height:3px;background:var(--ink);left:33%;top:49%;transform:rotate(12deg)}
+      section{padding:48px 6vw}.section-heading{max-width:760px;margin-bottom:26px}h2{margin:0 0 10px;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.05em}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.feature{padding:22px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:5px 5px 0 var(--ink)}.feature h3{margin:8px 0}.feature p{margin:0;color:var(--muted);line-height:1.55}.icon{font-size:1.7rem}.notice{padding:18px 20px;border:2px solid var(--ink);border-radius:14px;background:#fff9df}.notice strong{display:block;margin-bottom:5px}.foot{padding:28px 6vw 42px;color:var(--muted);text-align:center}
+      @media(max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.board{min-height:310px}}@media(max-width:580px){.grid{grid-template-columns:1fr}nav{padding:18px 5vw}.hero,section{padding-left:5vw;padding-right:5vw}.board{min-height:300px}.c1{left:5%;width:120px}.c2{right:5%;width:130px}.c3{left:25%;width:165px}}
+    </style>
+  </head>
+  <body>
+    <nav><div class="logo"><i></i>COLLABSPACE</div><div class="nav-actions"><a class="btn light" href="/auth.html?mode=login">Log in</a><a class="btn" href="/auth.html?mode=register">Sign up</a></div></nav>
+    <main>
+      <div class="hero">
+        <div><span class="tag">Private team workspace · Prototype</span><h1>Plan together.<br /><span class="highlight">Keep work traceable.</span></h1>
+          <p class="intro">A shared whiteboard, lightweight collaborative sheets, and a versioned file vault in one invite-only workspace. Local edits appear immediately; teammates see them as the network delivers updates.</p>
+          <div class="actions"><a class="btn" href="/auth.html?mode=register">Create account</a><a class="btn light" href="/auth.html?mode=login">Log in</a></div>
+          <p class="fine">First account creates the initial Owner account. After that, new accounts join through a single-use invitation. A room ID alone does not grant access.</p>
+        </div>
+        <div class="board" aria-hidden="true"><div class="toolbar"><i class="dot"></i><i class="dot" style="background:#7c5cff"></i><i class="dot" style="background:#22c55e"></i></div><div class="connector"></div><div class="card c1">Project goals<br />and ideas</div><div class="card c2">Owners set<br />workspace access</div><div class="card c3">A shared plan,<br />saved as a team</div></div>
+      </div>
+      <section><div class="section-heading"><h2>One workspace, three ways to work</h2><p class="muted">Designed for planning and team coordination. This prototype is not a drop-in replacement for Excel, Google Sheets, or a regulated document-management platform.</p></div>
+        <div class="grid">
+          <article class="feature"><div class="icon">▧</div><h3>Whiteboard</h3><p>Shared sticky notes, shapes, connectors, freehand strokes, delete, per-user undo/redo, offline browser storage, and live sync through Yjs.</p></article>
+          <article class="feature"><div class="icon">▦</div><h3>Team Sheets</h3><p>A collaborative grid with basic SUM, AVERAGE, COUNT, MIN, and MAX range formulas, local persistence, and concurrent cell updates.</p></article>
+          <article class="feature"><div class="icon">▤</div><h3>Files Vault</h3><p>Private membership-checked uploads, per-file versions, integrity checks, and AES-GCM encryption at rest on the server. 10 MB per file.</p></article>
+          <article class="feature"><div class="icon">◷</div><h3>Activity & history</h3><p>Server-attributed collaboration update batches, file and membership events, workspace history, and a lightweight activity dashboard.</p></article>
+          <article class="feature"><div class="icon">♙</div><h3>Access roles</h3><p>Owner, Editor, and read-only Viewer roles. Workspace membership is checked for APIs and collaboration sockets; invites expire and are single-use.</p></article>
+          <article class="feature"><div class="icon">⌁</div><h3>Local-first feel</h3><p>Your browser applies edits locally and stores them in IndexedDB. Network latency still affects when remote teammates see changes.</p></article>
+        </div>
+      </section>
+      <section><div class="notice"><strong>Security scope — read before using.</strong><span class="muted">This is a security-oriented local prototype, not enterprise-certified. File encryption is at rest, not end-to-end; the server can decrypt files. Authentication, authorization, rate limits, and audit history are basic MVP implementations. Use synthetic data only until deployment, key management, backups, logging, and security testing are independently reviewed.</span></div></section>
+    </main>
+    <footer class="foot">COLLABSPACE · Collaborative workspaces for teams · Local prototype</footer>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf5" />
+    <title>Sign in · COLLABSPACE</title>
+    <style>
+      *{box-sizing:border-box} :root{--paper:#fdfbf5;--ink:#1b1b1f;--muted:#6b6b76;--purple:#7c5cff;--yellow:#ffd84d;--red:#b42318;--green:#15803d}
+      body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);background-image:radial-gradient(#d9d4c5 1.1px,transparent 1.1px);background-size:24px 24px}
+      .layout{width:min(100%,1000px);display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+      .story,.card{border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+      .story{padding:clamp(28px,5vw,54px);background:#fff9df}.logo{font-weight:900;font-size:1.2rem;text-decoration:none;color:var(--ink)}.logo i{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:4px;background:var(--purple);transform:rotate(12deg)}
+      .eyebrow{display:inline-block;margin-top:46px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+      h1{margin:18px 0 14px;font-size:clamp(2rem,4vw,3.4rem);line-height:1.03;letter-spacing:-.06em}.story p{max-width:40ch;color:var(--muted);line-height:1.6}.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.pill{padding:6px 10px;border:2px solid var(--ink);border-radius:999px;background:white;font-size:.8rem;font-weight:750}
+      .card{padding:clamp(22px,4vw,38px)}h2{margin:0 0 8px;font-size:1.7rem;letter-spacing:-.04em}.sub{color:var(--muted);line-height:1.5;margin:0 0 22px}.tabs{display:flex;gap:8px;margin:18px 0 22px}.tab{flex:1;padding:10px;border:2px solid var(--ink);border-radius:10px;background:white;font:inherit;font-weight:750;cursor:pointer}.tab[aria-selected="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+      label{display:block;margin:14px 0 6px;font-size:.86rem;font-weight:800}input{width:100%;padding:12px 13px;border:2px solid var(--ink);border-radius:10px;background:white;font:inherit}input:focus{outline:3px solid #c7baff;outline-offset:2px}input::placeholder{color:#9b98a1;opacity:1}.password-wrap{position:relative}.password-wrap input{padding-right:54px}.password-toggle{position:absolute;top:50%;right:8px;display:grid;width:38px;height:36px;place-items:center;transform:translateY(-50%);border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}.password-toggle:hover{background:#f0edfa}.password-toggle:focus-visible{outline:3px solid #c7baff;outline-offset:1px}.password-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}small{color:var(--muted)}.submit{width:100%;margin-top:22px;padding:12px;border:2px solid var(--ink);border-radius:11px;background:var(--ink);color:white;font:inherit;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--purple)}.submit:disabled{opacity:.55;cursor:wait}
+      #notice{min-height:1.5em;margin-top:15px;font-size:.9rem;line-height:1.45}#notice.error{color:var(--red)}#notice.ok{color:var(--green)}#invite-banner{display:none;padding:11px 13px;border:2px solid var(--ink);border-radius:10px;background:#e9e4ff;line-height:1.45;font-size:.9rem}#invite-banner.show{display:block}.fine{margin-top:18px;color:var(--muted);font-size:.79rem;line-height:1.5}.back{display:inline-block;margin-top:18px;color:var(--ink);font-weight:750}
+      @media(max-width:760px){.layout{grid-template-columns:1fr}.story{display:none}}
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="story" aria-label="About COLLABSPACE">
+        <a class="logo" href="/"><i></i>COLLABSPACE</a>
+        <div class="eyebrow">Team workspace</div>
+        <h1>Work together.<br />Keep control.</h1>
+        <p>Private team rooms combine a live whiteboard, collaborative sheets, and a versioned Files Vault. Workspace membership is invite-only after the first account is created.</p>
+        <div class="pill-list"><span class="pill">Named accounts</span><span class="pill">Owner · Editor · Viewer</span><span class="pill">Autosave + history</span></div>
+      </section>
+      <section class="card">
+        <a class="logo" href="/"><i></i>COLLABSPACE</a>
+        <h2 id="heading" style="margin-top:25px">Welcome back</h2>
+        <p class="sub" id="subheading">Sign in to your private workspace.</p>
+        <div id="invite-banner" role="status"></div>
+        <div class="tabs" role="tablist" aria-label="Account actions">
+          <button class="tab" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="login-form">
+          <label for="login-email">Work email</label><input id="login-email" type="email" autocomplete="username" required maxlength="254" />
+          <label for="login-password">Password</label><div class="password-wrap"><input id="login-password" type="password" autocomplete="current-password" required /><button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <button class="submit" type="submit">Sign in</button>
+        </form>
+        <form id="register-form" hidden>
+          <label for="display-name">Your name</label><input id="display-name" autocomplete="name" maxlength="40" required placeholder="Eg: Panda" />
+          <small>This is the name shown in edit history and team activity.</small>
+          <label for="register-email">Work email</label><input id="register-email" type="email" autocomplete="email" required maxlength="254" />
+          <label for="register-password">Password</label><div class="password-wrap"><input id="register-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required /><button class="password-toggle" type="button" data-password-toggle="register-password" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <small>Use at least 12 characters.</small>
+          <label for="confirm-password">Confirm password</label><div class="password-wrap"><input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required /><button class="password-toggle" type="button" data-password-toggle="confirm-password" aria-label="Show confirmation password" title="Show confirmation password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <button class="submit" type="submit">Create account</button>
+        </form>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <p class="fine">This prototype uses password hashing and server sessions. Do not upload real confidential company data to a demo or an unreviewed deployment.</p>
+        <a class="back" href="/">← Back to overview</a>
+      </section>
+    </main>
+    <script type="module" src="/src/auth-app.js"></script>
+  </body>
+</html>

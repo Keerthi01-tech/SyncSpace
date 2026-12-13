@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf5" />
+    <title>Document · SyncSpace</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root { color-scheme: light; --paper:#fdfbf5; --ink:#1b1b1f; --muted:#6b6b76; --purple:#7c5cff; --yellow:#ffd84d; --green:#15803d; --line:#e7e2d5; }
+      body { min-height:100vh; margin:0; color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; background:var(--paper) radial-gradient(#d9d4c5 1.1px,transparent 1.1px) 0 0 / 26px 26px; }
+      button,input,select { font:inherit; }
+      button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[contenteditable="true"]:focus-visible { outline:3px solid var(--purple); outline-offset:2px; }
+      .topbar { min-height:64px; display:flex; align-items:center; gap:14px; padding:10px clamp(14px,4vw,44px); border-bottom:2px solid var(--ink); background:rgba(253,251,245,.97); }
+      .brand { color:var(--ink); font-size:1.1rem; font-weight:900; text-decoration:none; white-space:nowrap; }
+      .brand-mark { display:inline-block; width:13px; height:13px; margin-right:8px; border-radius:4px; background:var(--purple); transform:rotate(12deg); }
+      .workspace-name { overflow:hidden; max-width:32vw; color:var(--muted); font-size:.88rem; font-weight:750; text-overflow:ellipsis; white-space:nowrap; }
+      .spacer { flex:1; }
+      .button,.toolbar button,.toolbar select,.toolbar input { min-height:36px; padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; color:var(--ink); background:#fff; font-weight:700; }
+      .button { display:inline-flex; align-items:center; text-decoration:none; white-space:nowrap; box-shadow:2px 2px 0 var(--ink); }
+      .button.primary { color:#fff; background:var(--ink); box-shadow:2px 2px 0 var(--purple); }
+      main { width:min(1200px,calc(100% - 28px)); margin:0 auto; padding:24px 0 54px; }
+      .heading { display:flex; align-items:flex-start; gap:18px; flex-wrap:wrap; margin-bottom:16px; }
+      .heading-copy { flex:1; min-width:230px; }
+      h1 { margin:0; font-size:clamp(1.6rem,4vw,2.45rem); letter-spacing:-1px; }
+      .lead { margin:6px 0 0; color:var(--muted); font-size:.9rem; line-height:1.45; }
+      .title-input { width:min(480px,100%); margin-top:12px; padding:8px 10px; border:2px solid var(--ink); border-radius:9px; background:#fff; font-size:1.15rem; font-weight:800; }
+      .badges { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .badge { display:inline-flex; align-items:center; min-height:28px; padding:4px 9px; border:1px solid var(--ink); border-radius:999px; background:#fff; font-size:.76rem; font-weight:800; }
+      .badge.online,.badge.local-ready { background:#dcf5e5; }
+      .badge.syncing,.badge.local-loading { background:#fff1bf; }
+      .badge.offline,.badge.error { background:#ffe1e1; }
+      .notice { display:none; margin:0 0 14px; padding:11px 13px; border:2px solid var(--ink); border-left:7px solid var(--yellow); border-radius:9px; background:#fff9df; line-height:1.45; }
+      .notice.visible { display:block; }
+      .notice.error { border-left-color:#d33; background:#fff0f0; }
+      .offline-caveat { margin:0 0 15px; padding:10px 12px; border:1px solid #d8c987; border-radius:9px; color:#55491a; background:#fff9df; font-size:.82rem; line-height:1.45; }
+      .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:10px; border:2px solid var(--ink); border-radius:12px 12px 0 0; background:#f1edff; }
+      .toolbar button { cursor:pointer; }
+      .toolbar button:hover:not(:disabled),.toolbar select:hover:not(:disabled) { background:#e7e1ff; }
+      .toolbar button:disabled,.toolbar select:disabled,.toolbar input:disabled { opacity:.48; cursor:not-allowed; }
+      .toolbar .divider { width:1px; height:28px; margin:0 2px; background:#aaa3b8; }
+      .toolbar label { display:flex; align-items:center; gap:5px; font-size:.76rem; font-weight:800; }
+      .toolbar select { max-width:140px; }
+      .toolbar input[type="color"] { width:42px; padding:3px; }
+      .toolbar input[type="number"] { width:68px; }
+      .statusline { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 12px; border:2px solid var(--ink); border-top:0; background:#fff; font-size:.8rem; }
+      .statusline strong { font-weight:850; }
+      .layout { display:grid; grid-template-columns:190px minmax(0,1fr); gap:16px; align-items:start; margin-top:16px; }
+      .pages { padding:12px; border:2px solid var(--ink); border-radius:12px; background:#fff; box-shadow:3px 3px 0 var(--ink); }
+      .pages h2 { margin:0 0 10px; font-size:.9rem; }
+      .page-list { display:grid; gap:7px; }
+      .page-button { display:flex; align-items:center; gap:8px; width:100%; padding:8px; border:1px solid var(--line); border-radius:8px; text-align:left; background:#faf9f6; cursor:pointer; }
+      .page-button[aria-current="page"] { border:2px solid var(--purple); background:#f0ecff; font-weight:800; }
+      .page-button:disabled { cursor:not-allowed; }
+      .page-index { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:6px; background:#e8e5df; font-size:.76rem; }
+      .page-count { margin:10px 0 0; color:var(--muted); font-size:.78rem; }
+      .paper { min-height:680px; padding:clamp(20px,5vw,60px); border:2px solid var(--ink); border-radius:12px; background:white; box-shadow:4px 4px 0 var(--ink); }
+      .editor { min-height:560px; outline:none; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; font-size:16px; }
+      .editor[contenteditable="false"] { cursor:default; }
+      .editor img { max-width:min(100%,560px); max-height:500px; object-fit:contain; vertical-align:middle; }
+      .editor:empty::before { content:attr(data-placeholder); color:#aaa; pointer-events:none; }
+      .saved-by { color:var(--muted); }
+      .hidden { display:none !important; }
+      @media(max-width:700px) { .topbar { flex-wrap:wrap; } .workspace-name { max-width:45vw; } .layout { grid-template-columns:1fr; } .pages { order:2; } .page-list { grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); } .paper { min-height:500px; } .editor { min-height:400px; } }
+      @media print { body { background:#fff; } .topbar,.heading,.notice,.offline-caveat,.toolbar,.statusline,.pages { display:none !important; } main { width:100%; padding:0; } .layout { display:block; margin:0; } .paper { min-height:0; padding:0; border:0; box-shadow:none; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/workspace.html"><span class="brand-mark" aria-hidden="true"></span>SyncSpace</a>
+      <span class="workspace-name" id="workspace-name">Checking workspace…</span>
+      <span class="spacer"></span>
+      <a class="button" id="back-link" href="/tools.html">← Tools</a>
+      <a class="button primary" id="download-pdf" href="#">Download PDF</a>
+    </header>
+    <main>
+      <section class="heading" aria-label="Document details">
+        <div class="heading-copy">
+          <h1>Collaborative document</h1>
+          <p class="lead">Shared editing is saved locally first and synchronized through this workspace room.</p>
+          <input class="title-input" id="document-title" type="text" maxlength="160" aria-label="Document title" placeholder="Untitled document" />
+        </div>
+        <div class="badges" aria-label="Connection status">
+          <span class="badge" id="role-badge">Checking access…</span>
+          <span class="badge local-loading" id="local-status">Local storage: starting…</span>
+          <span class="badge syncing" id="remote-status">Remote sync: starting…</span>
+        </div>
+      </section>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      <p class="offline-caveat"><strong>Offline note:</strong> offline work is stored on this browser. Remote users only see it after you reconnect; zero network latency cannot be guaranteed.</p>
+      <section class="toolbar" aria-label="Document editing tools">
+        <button id="undo-button" type="button" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+        <button id="redo-button" type="button" title="Redo (Ctrl/Cmd+Shift+Z)">Redo</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button id="delete-button" type="button" title="Delete selected text or content">Delete selection</button>
+        <button id="select-all-button" type="button" title="Select all document text">Select all</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button id="bold-button" type="button" title="Bold"><strong>B</strong></button>
+        <button id="italic-button" type="button" title="Italic"><em>I</em></button>
+        <button id="underline-button" type="button" title="Underline"><u>U</u></button>
+        <label>Font <select id="font-select" aria-label="Font family"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Verdana">Verdana</option><option value="Courier New">Courier New</option></select></label>
+        <label>Size <input id="font-size" type="number" min="8" max="72" step="1" value="16" aria-label="Font size in pixels" /></label>
+        <label>Color <input id="text-color" type="color" value="#1b1b1f" aria-label="Text color" /></label>
+        <span class="divider" aria-hidden="true"></span>
+        <button id="insert-image-button" type="button">Insert image</button>
+        <input id="image-input" class="hidden" type="file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="Choose an image" />
+        <button id="add-page-button" type="button">＋ Add page</button>
+      </section>
+      <div class="statusline">
+        <span><strong id="word-count">0 words</strong> · <span id="page-indicator">Page 1 of 1</span></span>
+        <span class="saved-by" id="saved-attribution">No edits recorded yet</span>
+      </div>
+      <div class="layout">
+        <aside class="pages" aria-label="Document pages">
+          <h2>Pages</h2>
+          <div class="page-list" id="page-list"></div>
+          <p class="page-count" id="page-count">1 page</p>
+        </aside>
+        <section class="paper" aria-label="Document page">
+          <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document content" data-placeholder="Start writing…"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/document-app.js"></script>
+  </body>
+</html>

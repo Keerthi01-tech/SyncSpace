@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf5" />
+    <title>Workspace · SyncSpace</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --paper: #fdfbf5; --ink: #1b1b1f; --muted: #6b6b76; --purple: #7c5cff;
+        --yellow: #ffd84d; --green: #22c55e; --blue: #3b82f6; --pink: #ff4d6d;
+        --line: #e7e2d5; --soft: #f5f2e9; --red: #c0262d;
+      }
+      body { margin: 0; min-height: 100vh; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; background: var(--paper) radial-gradient(#d9d4c5 1.1px, transparent 1.1px) 0 0 / 26px 26px; }
+      button, input, select { font: inherit; }
+      button, a, input, select { -webkit-tap-highlight-color: transparent; }
+      button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+      .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px clamp(18px, 5vw, 72px); border-bottom: 2px solid var(--ink); background: rgba(253,251,245,.94); }
+      .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 1.28rem; font-weight: 850; letter-spacing: -.5px; white-space: nowrap; }
+      .brand-mark { width: 15px; height: 15px; display: inline-block; border: 2px solid var(--ink); border-radius: 5px; background: var(--purple); transform: rotate(12deg); box-shadow: 2px 2px 0 var(--ink); }
+      .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+      .user-chip { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 7px 12px 7px 7px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: .9rem; font-weight: 700; }
+      .avatar { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); font-size: .78rem; font-weight: 850; }
+      .user-name { overflow: hidden; max-width: 190px; text-overflow: ellipsis; white-space: nowrap; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 11px; color: #fff; background: var(--ink); box-shadow: 3px 3px 0 var(--purple); font-weight: 750; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+      .btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--purple); }
+      .btn.secondary { color: var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+      .btn.secondary:hover { box-shadow: 5px 5px 0 var(--ink); }
+      .btn.small { min-height: 35px; padding: 6px 10px; font-size: .85rem; }
+      .btn.danger { color: var(--red); background: #fff; box-shadow: 3px 3px 0 #f2b8ba; }
+      .btn:disabled { opacity: .55; cursor: wait; transform: none; }
+      .shell { width: min(1220px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 70px; }
+      .welcome-row { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 25px; }
+      .eyebrow { margin: 0 0 8px; color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -1.5px; }
+      .welcome-copy { margin: 10px 0 0; color: var(--muted); line-height: 1.5; }
+      .workspace-picker { min-width: min(320px, 100%); }
+      .workspace-picker label, .field label { display: block; margin: 0 0 7px; font-size: .83rem; font-weight: 800; }
+      .workspace-picker select, .field input, .field select { width: 100%; min-height: 43px; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
+      .tabs { display: flex; gap: 7px; margin: 0 0 22px; padding: 0 0 8px; border-bottom: 2px solid var(--ink); overflow-x: auto; }
+      .tab { flex: 0 0 auto; padding: 10px 16px; border: 2px solid transparent; border-radius: 10px; color: var(--muted); background: transparent; font-weight: 800; cursor: pointer; }
+      .tab[aria-selected="true"] { border-color: var(--ink); color: var(--ink); background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+      .notice { display: none; margin: 0 0 20px; padding: 12px 15px; border: 2px solid var(--ink); border-left: 8px solid var(--red); border-radius: 10px; background: #fff; line-height: 1.4; }
+      .notice.visible { display: block; }
+      .notice.success { border-left-color: var(--green); }
+      .panel[hidden] { display: none; }
+      .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+      .card { min-width: 0; padding: 21px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: 5px 5px 0 var(--ink); }
+      .card h2 { margin: 0; font-size: 1.12rem; letter-spacing: -.3px; }
+      .card-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+      .card-subtitle { margin: 6px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+      .span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-7 { grid-column: span 7; } .span-6 { grid-column: span 6; } .span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; }
+      .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .metric { padding: 15px; border: 2px solid var(--ink); border-radius: 12px; background: var(--soft); }
+      .metric:nth-child(2) { background: #e9e3ff; } .metric:nth-child(3) { background: #dcf5e5; } .metric:nth-child(4) { background: #fff1bf; }
+      .metric-label { display: block; color: #53535d; font-size: .8rem; font-weight: 750; }
+      .metric-value { display: block; margin-top: 7px; font-size: 1.8rem; font-weight: 850; letter-spacing: -1px; }
+      .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .quick-link { display: flex; align-items: center; justify-content: space-between; gap: 9px; min-height: 66px; padding: 13px 15px; border: 2px solid var(--ink); border-radius: 12px; color: var(--ink); background: #fff; font-weight: 800; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s; }
+      .quick-link:nth-child(1) { background: #e9e3ff; } .quick-link:nth-child(2) { background: #fff1bf; } .quick-link:nth-child(3) { background: #dcf5e5; }
+      .quick-link:hover { transform: translateY(-2px); }
+      .quick-link.disabled-link { opacity: .55; cursor: not-allowed; box-shadow: none; }
+      .quick-link.disabled-link:hover { transform: none; }
+      .arrow { font-size: 1.1rem; }
+      .chart { display: flex; align-items: end; gap: 10px; min-height: 150px; padding: 8px 4px 0; }
+      .chart-empty { width: 100%; align-self: center; margin: 0; color: var(--muted); text-align: center; font-size: .9rem; }
+      .bar-item { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: end; min-width: 0; height: 138px; gap: 8px; }
+      .bar-value { color: var(--muted); font-size: .72rem; font-weight: 800; }
+      .bar-track { display: flex; align-items: end; width: min(100%, 34px); height: 90px; border-bottom: 2px solid var(--ink); }
+      .bar { width: 100%; min-height: 3px; border: 2px solid var(--ink); border-bottom: 0; border-radius: 7px 7px 0 0; background: var(--purple); }
+      .bar-day { width: 100%; overflow: hidden; color: var(--muted); font-size: .68rem; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+      .member-list, .audit-list { display: grid; gap: 10px; }
+      .member-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: #fffefa; }
+      .member-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .member-info { min-width: 0; }
+      .member-name { display: block; overflow: hidden; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+      .member-email { display: block; overflow: hidden; max-width: 290px; margin-top: 2px; color: var(--muted); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
+      .member-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      .role-pill { display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid var(--ink); border-radius: 999px; background: var(--soft); font-size: .76rem; font-weight: 800; text-transform: capitalize; }
+      .member-actions select { min-height: 33px; padding: 5px 7px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; font-size: .8rem; }
+      .invite-form, .create-form { display: grid; gap: 12px; }
+      .invite-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .invite-result { margin-top: 14px; padding: 12px; border: 2px dashed var(--purple); border-radius: 10px; background: #f4f0ff; }
+      .invite-result[hidden] { display: none; }
+      .invite-url { display: block; overflow-wrap: anywhere; margin-bottom: 10px; font-size: .87rem; }
+      .audit-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fffefa; }
+      .audit-title { margin: 0; font-weight: 800; }
+      .audit-detail { margin: 6px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .audit-time { color: var(--muted); font-size: .78rem; text-align: right; white-space: nowrap; }
+      .empty-state { padding: 21px; border: 2px dashed #cfc9b9; border-radius: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
+      .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); }
+      .helper { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.45; }
+      .toast { position: fixed; right: 20px; bottom: 20px; z-index: 10; max-width: min(420px, calc(100% - 40px)); padding: 12px 16px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 4px 4px 0 var(--ink); font-weight: 750; }
+      .toast[hidden] { display: none; }
+      .muted-inline { color: var(--muted); }
+      @media (max-width: 800px) { .span-8, .span-7, .span-5, .span-4 { grid-column: span 12; } .welcome-row { align-items: stretch; flex-direction: column; } .workspace-picker { width: 100%; } }
+      @media (max-width: 620px) { .topbar { align-items: flex-start; padding: 13px 16px; } .top-right { gap: 7px; } .user-chip { max-width: 160px; padding-right: 8px; } .user-name { max-width: 90px; } .top-right .btn { padding: 8px 10px; font-size: .84rem; } .shell { width: calc(100% - 28px); padding-top: 25px; } .metric-grid { grid-template-columns: repeat(2, 1fr); } .quick-links { grid-template-columns: 1fr; } .card { padding: 16px; } .invite-fields { grid-template-columns: 1fr; } .member-row { align-items: flex-start; flex-direction: column; } .member-actions { align-self: flex-end; } .audit-row { grid-template-columns: 1fr; } .audit-time { text-align: left; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SyncSpace home"><span class="brand-mark" aria-hidden="true"></span>SyncSpace</a>
+      <div class="top-right">
+        <div class="user-chip" aria-label="Signed in user"><span class="avatar" id="user-avatar">…</span><span class="user-name" id="user-name">Loading account</span></div>
+        <button class="btn secondary" type="button" id="logout-button">Log out</button>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="welcome-row">
+        <div><p class="eyebrow">Your team space</p><h1>Workspaces</h1><p class="welcome-copy">A shared home for all the things you’re making together.</p></div>
+        <div class="workspace-picker"><label for="workspace-select">Current workspace</label><select id="workspace-select" aria-label="Select a workspace" disabled><option>Loading workspaces…</option></select></div>
+      </div>
+      <div class="notice" id="page-notice" role="status" aria-live="polite"></div>
+      <nav class="tabs" aria-label="Workspace sections">
+        <button class="tab" type="button" data-tab="overview" aria-selected="true">Overview</button>
+        <button class="tab" type="button" data-tab="activity" aria-selected="false">Activity</button>
+      </nav>
+      <section class="panel" id="overview-panel" aria-label="Workspace overview">
+        <div class="grid">
+          <article class="card span-12">
+            <div class="card-heading"><div><h2 id="workspace-title">Choose a workspace</h2><p class="card-subtitle" id="workspace-subtitle">Your collaboration snapshot will appear here.</p></div><span class="role-pill" id="workspace-role" hidden></span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">In whiteboard now</span><span class="metric-value" id="metric-online">—</span></div>
+              <div class="metric"><span class="metric-label">Edits today</span><span class="metric-value" id="metric-edits">—</span></div>
+              <div class="metric"><span class="metric-label">Pending recoveries</span><span class="metric-value" id="metric-recoveries">—</span></div>
+              <div class="metric"><span class="metric-label">People in workspace</span><span class="metric-value" id="metric-members">—</span></div>
+            </div>
+          </article>
+              <article class="card span-12">
+                <div class="card-heading"><div><h2>Workspace tools</h2><p class="card-subtitle" id="workspace-tools-subtitle">Create a workspace first.</p></div></div>
+                <div class="quick-links">
+              <a class="quick-link" id="open-studio" href="/studio.html">Whiteboard <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="quick-link" id="open-sheets" href="/sheets.html">Sheets <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="quick-link" id="open-files" href="/files.html">Files <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="card span-7">
+            <div class="card-heading"><div><h2>Activity at a glance</h2><p class="card-subtitle">Recorded workspace events by day.</p></div><button class="btn secondary small" type="button" data-open-tab="activity">View activity</button></div>
+            <div class="chart" id="activity-chart" aria-label="Workspace events by day"><p class="chart-empty">Activity data will appear when available.</p></div>
+          </article>
+          <article class="card span-5">
+            <div class="card-heading"><div><h2>Team members</h2><p class="card-subtitle" id="member-count-copy">People who belong to this workspace.</p></div></div>
+            <div class="member-list" id="member-list"><div class="empty-state">Choose a workspace to see its members.</div></div>
+          </article>
+          <article class="card span-6" id="invite-card" hidden>
+            <div class="card-heading"><div><h2>Invite someone</h2><p class="card-subtitle">Create a share link with a role and expiry.</p></div></div>
+            <form class="invite-form" id="invite-form">
+              <div class="invite-fields">
+                <div class="field"><label for="invite-role">Access role</label><select id="invite-role" name="role"><option value="editor">Editor</option><option value="viewer">Viewer</option></select></div>
+                <div class="field"><label for="invite-expiry">Link expires</label><select id="invite-expiry" name="expiresInHours"><option value="24">In 24 hours</option><option value="72">In 3 days</option><option value="168">In 7 days</option></select></div>
+              </div>
+              <button class="btn" type="submit">Create invite link</button>
+            </form>
+            <div class="invite-result" id="invite-result" hidden><span class="invite-url" id="invite-url"></span><button class="btn secondary small" id="copy-invite" type="button">Copy invite link</button></div>
+          </article>
+          <article class="card span-6" id="create-card">
+            <div class="card-heading"><div><h2>Create a workspace</h2><p class="card-subtitle">Start a fresh space and invite your team when you’re ready.</p></div></div>
+            <form class="create-form" id="create-form"><div class="field"><label for="workspace-name">Workspace name</label><input id="workspace-name" name="workspaceName" maxlength="80" required placeholder="e.g. Product design" autocomplete="off" /></div><button class="btn" type="submit">Create workspace</button></form>
+          </article>
+        </div>
+      </section>
+      <section class="panel" id="activity-panel" aria-label="Workspace activity" hidden>
+        <article class="card">
+          <div class="card-heading"><div><h2>Recent activity</h2><p class="card-subtitle">A record of changes made in this workspace. The PDF export contains the 200 most recent events.</p></div><div class="member-actions"><button class="btn secondary small" id="export-audit-pdf" type="button">Download audit PDF</button><button class="btn secondary small" id="refresh-activity" type="button">Refresh</button></div></div>
+          <div class="audit-list" id="audit-list"><div class="empty-state">Select a workspace to load its activity.</div></div>
+        </article>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/workspace-app.js"></script>
+  </body>
+</html>

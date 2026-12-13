@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf5" />
+    <title>SyncSpace Sheets</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light;
+        --paper: #fdfbf5; --ink: #1b1b1f; --muted: #6b6b76;
+        --purple: #7c5cff; --yellow: #ffd84d; --green: #22c55e;
+        --red: #c0262d; --line: #e6e2d7; --white: #fff;
+      }
+      html, body { min-height: 100%; margin: 0; }
+      body {
+        min-height: 100vh; display: flex; flex-direction: column; color: var(--ink);
+        font-family: "Segoe UI", Arial, sans-serif; background-color: var(--paper);
+        background-image: radial-gradient(#d9d4c5 1px, transparent 1px); background-size: 24px 24px;
+      }
+      [hidden] { display: none !important; }
+      button, input { font: inherit; }
+      button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+      .topbar { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 10px clamp(12px, 3vw, 30px); border-bottom: 3px solid var(--ink); background: rgba(253,251,245,.97); }
+      .logo { flex: 0 0 auto; color: var(--ink); font-weight: 850; font-size: 1.18rem; text-decoration: none; letter-spacing: -.6px; }
+      .logo-mark { display: inline-block; width: 13px; height: 13px; margin-right: 7px; border-radius: 4px; background: var(--purple); transform: rotate(12deg); }
+      .workspace-heading { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+      .workspace-heading small { color: var(--muted); font-size: .69rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+      #workspace-title { max-width: min(38vw, 440px); overflow: hidden; font-size: 1rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+      .spacer { flex: 1; }
+      .pill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 11px; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); font-size: .78rem; font-weight: 750; white-space: nowrap; }
+      .pill.online { background: #dcfce7; color: #166534; }
+      .pill.syncing, .pill.reconnecting { background: #fff3b0; color: #806400; }
+      .pill.offline, .pill.error { background: #ffe1e1; color: var(--red); }
+      .state-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+      .role { text-transform: capitalize; }
+      .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--purple); cursor: pointer; font-size: .82rem; font-weight: 750; text-decoration: none; white-space: nowrap; transition: transform .12s ease, box-shadow .12s ease; }
+      .button:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--purple); }
+      .button.secondary { background: #fff; color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+      .button:disabled { cursor: not-allowed; opacity: .44; }
+      .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 10px clamp(12px, 3vw, 30px); border-bottom: 1px solid #d8d4c8; background: rgba(255,255,255,.84); }
+      .toolbar-group { display: flex; align-items: center; gap: 6px; }
+      .tool-sep { width: 1px; height: 27px; margin: 0 4px; background: #d9d5cb; }
+      .button.tool { min-height: 31px; padding: 4px 10px; font-size: .78rem; }
+      .toolbar-hint { flex: 0 0 100%; padding-left: 2px; color: var(--muted); font-size: .72rem; line-height: 1.35; }
+      .address-box { display: flex; align-items: center; min-width: 62px; height: 31px; justify-content: center; padding: 0 10px; border: 2px solid var(--ink); border-radius: 7px; background: #fff3b0; font: 750 .82rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .formula-row { display: grid; grid-template-columns: minmax(72px, 110px) 34px minmax(0, 1fr); align-items: center; gap: 8px; padding: 10px clamp(12px, 3vw, 30px); border-bottom: 2px solid var(--ink); background: #fff; }
+      .formula-label { color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+      .fx { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 7px; background: #e9e2ff; font-weight: 850; font-style: italic; }
+      #formula-input { width: 100%; min-width: 0; height: 36px; padding: 6px 10px; border: 2px solid #d9d5cb; border-radius: 8px; color: var(--ink); background: #fff; font: 500 .9rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+      #formula-input:focus { border-color: var(--purple); }
+      .conflict-panel { margin:10px clamp(12px,3vw,30px) 0; padding:12px; border:2px solid #8b2637; border-radius:10px; background:#fff5f5; }
+      .conflict-panel h2 { margin:0 0 8px; font-size:.95rem; }
+      .conflict-list { display:grid; gap:7px; margin:0; padding:0; list-style:none; }
+      .conflict-item { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px; border:1px solid #e5b9bf; border-radius:8px; background:#fff; }
+      .conflict-value { flex:1 1 220px; overflow-wrap:anywhere; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+      .conflict-note { margin:8px 0 0; color:#6e3940; font-size:.78rem; }
+      .notice-wrap { padding: 10px clamp(12px, 3vw, 30px) 0; }
+      .notice { display: flex; align-items: flex-start; gap: 9px; padding: 9px 12px; border: 2px solid var(--ink); border-left: 7px solid var(--green); border-radius: 10px; background: #f0fff4; box-shadow: 3px 3px 0 rgba(27,27,31,.12); color: #284934; font-size: .81rem; line-height: 1.4; }
+      .notice strong { color: #1b1b1f; }
+      .notice .notice-icon { font-size: 1.05rem; line-height: 1.1; }
+      .message { display: none; margin: 10px clamp(12px, 3vw, 30px) 0; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff3b0; font-size: .84rem; line-height: 1.4; }
+      .message.visible { display: block; }
+      .sheet-wrap { flex: 1; min-height: 260px; display: flex; flex-direction: column; padding: 12px clamp(12px, 3vw, 30px) 0; }
+      .sheet-frame { position: relative; flex: 1; min-height: 250px; overflow: auto; border: 3px solid var(--ink); border-radius: 13px 13px 0 0; background: #fff; box-shadow: 5px 5px 0 var(--ink); scrollbar-color: #aaa2bd #f7f4eb; }
+      table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; }
+      caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+      col.row-col { width: 49px; }
+      col.cell-col { width: 120px; }
+      thead th { position: sticky; z-index: 3; top: 0; height: 34px; border-right: 1px solid #c9c4b8; border-bottom: 2px solid var(--ink); background: #f4f0e5; color: #45434a; font-size: .77rem; font-weight: 800; text-align: center; }
+      thead th:first-child { left: 0; z-index: 5; width: 49px; background: #e8e3d6; }
+      tbody th { position: sticky; z-index: 2; left: 0; width: 49px; border-right: 2px solid #c9c4b8; border-bottom: 1px solid #dfdbd1; background: #f4f0e5; color: #595761; font-size: .75rem; font-weight: 750; text-align: center; }
+      td { position: relative; height: 34px; padding: 0; border-right: 1px solid #e1ded7; border-bottom: 1px solid #e1ded7; background: #fff; }
+      td.has-attribution::before { position: absolute; z-index: 1; top: 2px; right: 2px; max-width: calc(100% - 4px); overflow: hidden; padding: 1px 4px 1px 12px; border: 1px solid var(--cell-editor-color, #6b6b76); border-radius: 7px; background: radial-gradient(circle at 6px 50%, var(--cell-editor-color, #6b6b76) 0 3px, transparent 3.5px), rgba(255,255,255,.96); color: #26242b; font-size: 8px; font-weight: 750; line-height: 10px; text-overflow: ellipsis; white-space: nowrap; content: attr(data-editor-name); pointer-events: none; }
+      td.has-conflict { box-shadow: inset 0 0 0 2px #b42336; background:#fff3f4; }
+      td.selected { z-index: 1; outline: 2px solid var(--purple); outline-offset: -2px; }
+      td.selected::after { position: absolute; right: -1px; bottom: -1px; width: 6px; height: 6px; border-radius: 1px; background: var(--purple); content: ""; }
+      td input { display: block; width: 100%; height: 33px; padding: 4px 7px; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: .83rem; text-align: left; }
+      td input:focus { position: relative; z-index: 2; box-shadow: inset 0 0 0 2px var(--purple); }
+      td input.formula-result { color: #5840bd; font-weight: 750; }
+      td input.error-result { color: var(--red); font-weight: 750; }
+      td input:disabled { color: #222; opacity: 1; cursor: default; }
+      .sheet-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; min-height: 43px; padding: 8px 12px; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 13px 13px; background: #fff; box-shadow: 5px 5px 0 var(--ink); color: var(--muted); font-size: .75rem; }
+      .sheet-footer b { color: var(--ink); }
+      #cell-attribution { color: #45434a; }
+      #local-latency { color: #267245; }
+      .sheet-tab { display: inline-flex; align-items: center; min-height: 30px; margin: 10px 0 0 8px; padding: 4px 14px; border: 2px solid var(--ink); border-bottom-color: var(--paper); border-radius: 9px 9px 0 0; background: #fff3b0; font-size: .8rem; font-weight: 800; }
+      .page-foot { padding: 11px clamp(12px, 3vw, 30px) 14px; color: var(--muted); font-size: .72rem; text-align: right; }
+      .page-foot strong { color: var(--ink); }
+      @media (max-width: 720px) {
+        .topbar { gap: 8px; padding-block: 8px; }
+        #workspace-title { max-width: 45vw; }
+        .topbar .spacer { flex-basis: 100%; height: 0; }
+        .topbar { flex-wrap: wrap; }
+        .topbar .workspace-heading { order: 0; }
+        .topbar .spacer { order: 1; }
+        .topbar #role-badge, .topbar #sync-status { order: 2; }
+        .topbar #back-link { order: 3; margin-left: auto; }
+        .toolbar { gap: 6px; }
+        .toolbar .tool-sep { display: none; }
+        .formula-row { grid-template-columns: 72px 30px minmax(0,1fr); gap: 6px; }
+        .sheet-wrap { min-height: 230px; }
+        .sheet-frame { min-height: 220px; }
+        .sheet-footer { gap: 6px 12px; }
+      }
+      @media (max-width: 420px) {
+        .logo { font-size: 1rem; }
+        #workspace-title { max-width: 52vw; font-size: .9rem; }
+        .pill { padding: 4px 8px; font-size: .72rem; }
+        .button.tool { padding-inline: 8px; }
+        .sheet-wrap { padding-inline: 8px; }
+        .notice-wrap { padding-inline: 8px; }
+        .formula-row { padding-inline: 8px; }
+        .toolbar { padding-inline: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="logo" href="/" aria-label="SyncSpace home"><span class="logo-mark" aria-hidden="true"></span>SyncSpace</a>
+      <div class="workspace-heading">
+        <small>Shared workspace · sheet</small>
+        <strong id="workspace-title">Loading workspace…</strong>
+      </div>
+      <div class="spacer"></div>
+      <span class="pill role" id="role-badge" aria-label="Your workspace role">Checking role…</span>
+      <span class="pill syncing" id="sync-status" role="status" aria-live="polite"><span class="state-dot" aria-hidden="true"></span><span id="sync-label">Connecting…</span></span>
+      <button class="button secondary" id="offline-toggle" type="button" title="Disconnect this tab to test local editing; changes will sync when you reconnect" disabled>Test offline</button>
+      <a class="button secondary" id="back-link" href="/workspace.html" aria-label="Back to workspace">← <span>Workspace</span></a>
+    </header>
+
+    <nav class="toolbar" aria-label="Spreadsheet actions">
+      <div class="toolbar-group" aria-label="Undo and redo">
+        <button class="button tool secondary" id="undo-button" type="button" title="Undo your last edit (Ctrl+Z)" disabled>↶ Undo</button>
+        <button class="button tool secondary" id="redo-button" type="button" title="Redo your last undone edit (Ctrl+Y)" disabled>↷ Redo</button>
+        <button class="button tool secondary" id="clear-cell-button" type="button" title="Delete the selected cell value. Use Undo to restore it." disabled>Delete cell</button>
+        <button class="button tool secondary" id="resolve-conflict-button" type="button" disabled>Review conflict</button>
+      </div>
+      <span class="tool-sep" aria-hidden="true"></span>
+      <div class="toolbar-group" aria-label="Selected cell">
+        <span class="address-box" id="cell-address" aria-live="polite">A1</span>
+      </div>
+      <span class="spacer"></span>
+      <div class="toolbar-group" aria-label="Spreadsheet import and export">
+        <button class="button tool secondary" id="download-xlsx" type="button" title="Download an Excel-compatible .xlsx workbook">Download XLSX</button>
+        <button class="button tool secondary" id="download-pdf" type="button" title="Download a generated PDF file">Download PDF</button>
+        <button class="button tool secondary" id="print-sheet" type="button" title="Open the browser print dialog">Print</button>
+      </div>
+      <span class="pill" id="edit-permission">Edits enabled</span>
+      <span class="toolbar-hint" role="note">Fixed grid: A1:T50. Download as XLSX or PDF. Colored name tags identify each cell’s latest editor; hover for the edit time.</span>
+    </nav>
+
+    <section class="formula-row" aria-label="Formula bar">
+      <label class="formula-label" for="formula-input">Cell value</label>
+      <span class="fx" aria-hidden="true">fx</span>
+      <input id="formula-input" type="text" autocomplete="off" spellcheck="false" aria-label="Formula bar value for the selected cell" placeholder="Type a value or formula such as =SUM(A1:A3)" />
+    </section>
+
+    <section class="conflict-panel" id="conflict-panel" aria-live="polite" hidden>
+      <h2>Concurrent edits in <span id="conflict-address"></span></h2>
+      <ul class="conflict-list" id="conflict-list"></ul>
+      <p class="conflict-note">Choose one saved edit or combine the non-empty values. Combining stores them as text.</p>
+      <button class="button secondary" id="combine-conflict-button" type="button">Combine values</button>
+    </section>
+
+    <div class="notice-wrap">
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">↻</span>
+        <span><strong>Edits sync in real time.</strong> Your changes appear on this screen immediately, then sync to collaborators as the connection allows. If you go offline, local edits stay saved and sync when you reconnect.</span>
+      </div>
+    </div>
+    <div class="message" id="page-message" role="alert" aria-live="assertive"></div>
+
+    <main class="sheet-wrap">
+      <div class="sheet-frame" id="sheet-frame" role="region" aria-label="Spreadsheet grid. Use arrow keys to move between cells; Enter moves down and Tab moves right.">
+        <table id="sheet-table" aria-label="Collaborative spreadsheet, 50 rows by 20 columns">
+          <caption>50 row by 20 column shared spreadsheet. Use arrow keys to move between cells.</caption>
+          <colgroup id="sheet-colgroup"></colgroup>
+          <thead><tr id="sheet-head"></tr></thead>
+          <tbody id="sheet-body"></tbody>
+        </table>
+      </div>
+      <div class="sheet-footer" aria-label="Spreadsheet status and formula help">
+        <span><b>Sheet 1</b></span>
+        <span id="local-latency">Local edit: instant</span>
+        <span><b>Selected cell:</b> <span id="cell-attribution" aria-live="polite">Select a cell to see its latest editor.</span></span>
+        <span>Formulas: <b>SUM · AVERAGE · COUNT · MIN · MAX</b></span>
+        <span>Range formulas only, e.g. <code>=SUM(A1:B3)</code></span>
+      </div>
+      <div class="sheet-tab" aria-current="page">▦ Sheet 1</div>
+    </main>
+    <footer class="page-foot"><strong>SyncSpace Sheets</strong> is a lightweight shared grid—not an Excel replacement.</footer>
+
+    <script type="module" src="/src/sheets-app.js"></script>
+  </body>
+</html>

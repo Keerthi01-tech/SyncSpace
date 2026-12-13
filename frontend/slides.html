@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7fb" />
+  <title>Presentation studio · SyncSpace</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; --ink:#202535; --muted:#6f7585; --line:#e4e7ef; --paper:#f6f7fb; --accent:#6256d9; --accent-dark:#4036a8; --good:#138259; --danger:#b63b53; }
+    body { min-width:320px; min-height:100vh; margin:0; color:var(--ink); background:var(--paper); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button,select,input,textarea { font:inherit; }
+    button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #a89fff; outline-offset:2px; }
+    .topbar { min-height:64px; display:flex; align-items:center; gap:14px; padding:10px clamp(14px,3vw,38px); border-bottom:1px solid var(--line); background:#fff; }
+    .brand { display:flex; align-items:center; gap:9px; color:var(--ink); font-size:1rem; font-weight:850; letter-spacing:-.03em; text-decoration:none; white-space:nowrap; }
+    .brand-mark { display:grid; width:27px; height:27px; place-items:center; border-radius:8px; color:#fff; background:var(--accent); font-size:.8rem; }
+    .topbar-divider { width:1px; height:25px; background:var(--line); }
+    .deck-name { overflow:hidden; max-width:34vw; color:#42485a; font-size:.9rem; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
+    .spacer { flex:1; }
+    .status { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:.78rem; font-weight:650; white-space:nowrap; }
+    .status-dot { width:8px; height:8px; border-radius:50%; background:#d99b22; box-shadow:0 0 0 3px #fff2d2; }
+    .status.online .status-dot { background:#16a36e; box-shadow:0 0 0 3px #dff6eb; }
+    .status.offline .status-dot { background:#d98932; box-shadow:0 0 0 3px #fff0dc; }
+    .status.error .status-dot { background:#d34a5e; box-shadow:0 0 0 3px #ffe4e8; }
+    .button { min-height:36px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:7px 12px; border:1px solid #d8dbe5; border-radius:9px; color:#363b4c; background:#fff; cursor:pointer; font-size:.82rem; font-weight:700; text-decoration:none; white-space:nowrap; transition:background .15s,border-color .15s,transform .15s; }
+    .button:hover:not(:disabled) { border-color:#a9a4e8; background:#f7f6ff; }
+    .button.primary { border-color:var(--accent); color:#fff; background:var(--accent); }
+    .button.primary:hover:not(:disabled) { border-color:var(--accent-dark); background:var(--accent-dark); }
+    .button.danger:hover:not(:disabled) { border-color:#e6a2ae; color:var(--danger); background:#fff6f7; }
+    .button:disabled { opacity:.48; cursor:not-allowed; }
+    main { padding:20px clamp(12px,3vw,38px) 36px; }
+    .toolbar { min-height:48px; display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:0 auto 18px; }
+    .toolbar .group { display:flex; align-items:center; gap:7px; }
+    .toolbar label { color:var(--muted); font-size:.77rem; font-weight:700; }
+    .select { min-height:36px; padding:6px 30px 6px 10px; border:1px solid #d8dbe5; border-radius:9px; color:#363b4c; background:#fff; font-size:.82rem; font-weight:650; }
+    .tool-separator { width:1px; height:24px; margin:0 2px; background:var(--line); }
+    .layout { display:grid; grid-template-columns:minmax(190px,230px) minmax(0,1fr); gap:22px; max-width:1420px; margin:0 auto; }
+    .sidebar { min-width:0; }
+    .sidebar-head { display:flex; align-items:center; justify-content:space-between; margin:1px 0 12px; }
+    .sidebar-head h2 { margin:0; font-size:.82rem; letter-spacing:.01em; }
+    .slide-count { color:var(--muted); font-size:.75rem; }
+    .slide-list { display:flex; flex-direction:column; gap:10px; max-height:calc(100vh - 215px); overflow:auto; padding:2px 4px 8px 2px; }
+    .slide-row { display:grid; grid-template-columns:25px minmax(0,1fr) 27px; align-items:center; gap:7px; }
+    .slide-index { color:#9095a3; font-size:.73rem; text-align:center; }
+    .slide-thumb { min-width:0; aspect-ratio:16/9; overflow:hidden; padding:9px 11px; border:1px solid #dfe2eb; border-radius:8px; color:var(--thumb-ink,#202535); background:var(--thumb-bg,#fff); box-shadow:0 2px 7px #2222; cursor:pointer; text-align:left; transition:border .15s,box-shadow .15s,transform .15s; }
+    .slide-thumb[aria-current="true"] { border:2px solid var(--accent); box-shadow:0 0 0 3px #6256d91f; transform:translateX(2px); }
+    .slide-thumb strong { display:block; overflow:hidden; font-size:.68rem; line-height:1.25; text-overflow:ellipsis; white-space:nowrap; }
+    .slide-thumb span { display:block; overflow:hidden; margin-top:4px; color:var(--thumb-muted,#687080); font-size:.55rem; line-height:1.25; text-overflow:ellipsis; white-space:nowrap; }
+    .slide-actions { display:flex; flex-direction:column; align-items:center; }
+    .reorder { width:27px; height:27px; padding:0; border:1px solid transparent; border-radius:7px; color:#777d8c; background:transparent; cursor:pointer; font-size:.9rem; }
+    .reorder:hover:not(:disabled) { border-color:var(--line); background:#fff; }
+    .reorder:disabled { opacity:.3; cursor:not-allowed; }
+    .editor { min-width:0; }
+    .editor-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 2px 10px; color:var(--muted); font-size:.76rem; }
+    .attribution { min-width:0; overflow:hidden; color:#858b99; text-align:right; text-overflow:ellipsis; white-space:nowrap; }
+    .permission { padding:4px 8px; border:1px solid #ccebdd; border-radius:999px; color:#18774f; background:#edfaf4; font-size:.7rem; font-weight:750; }
+    .permission.viewer { border-color:#e1dff5; color:#60589e; background:#f5f3ff; }
+    .stage { display:grid; min-height:min(66vw,calc(100vh - 240px)); min-height:clamp(340px,calc(100vh - 240px),850px); place-items:center; padding:clamp(14px,3vw,42px); border:1px solid #e7e9f0; border-radius:14px; background-color:#eceef4; background-image:radial-gradient(#d3d6e0 .8px,transparent .8px); background-size:19px 19px; }
+    .slide-canvas { position:relative; width:min(100%,1040px); aspect-ratio:16/9; display:flex; flex-direction:column; justify-content:center; overflow:hidden; padding:clamp(24px,6vw,82px); border-radius:5px; color:var(--slide-ink,#1f2940); background:var(--slide-bg,#fff); box-shadow:0 15px 50px #17213b29; }
+    .slide-canvas::before { position:absolute; inset:0 auto 0 0; width:9px; background:var(--slide-accent,#6256d9); content:""; }
+    .slide-canvas[data-theme="midnight"]::before { width:100%; height:8px; inset:0 0 auto; }
+    .slide-canvas[data-theme="minimal"]::before { display:none; }
+    .slide-canvas[data-layout="cover"] { justify-content:flex-end; padding-bottom:clamp(32px,7vw,100px); }
+    .eyebrow { margin:0 0 clamp(10px,2vw,23px); color:var(--slide-accent,#6256d9); font-size:clamp(.65rem,1.15vw,.92rem); font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .title-input { display:block; width:100%; min-height:1.15em; padding:0; border:0; outline:none; color:inherit; background:transparent; font-family:inherit; font-size:clamp(1.7rem,4vw,3.75rem); font-weight:780; letter-spacing:-.045em; line-height:1.06; resize:none; }
+    .title-input:focus-visible,.body-input:focus-visible { outline:2px solid color-mix(in srgb,var(--slide-accent,#6256d9) 50%,transparent); outline-offset:7px; border-radius:2px; }
+    .slide-canvas[data-layout="cover"] .title-input { max-width:94%; font-size:clamp(2rem,5.2vw,5rem); }
+    .body-input { width:100%; min-height:clamp(100px,16vw,225px); margin-top:clamp(17px,3vw,32px); padding:0; border:0; color:var(--slide-muted,#636b7a); background:transparent; font-family:inherit; font-size:clamp(.82rem,1.45vw,1.18rem); line-height:1.68; resize:vertical; }
+    .slide-canvas[data-layout="cover"] .body-input { max-width:75%; }
+    .slide-footer { position:absolute; right:clamp(20px,4vw,55px); bottom:clamp(15px,2.5vw,30px); color:var(--slide-muted,#7d8492); font-size:clamp(.55rem,.8vw,.72rem); font-weight:650; letter-spacing:.02em; }
+    .slide-canvas[data-theme="midnight"] .body-input,.slide-canvas[data-theme="midnight"] .slide-footer { color:#c5cadd; }
+    .slide-canvas[data-theme="midnight"] .eyebrow { color:#bbadff; }
+    .slide-canvas[data-theme="midnight"] { --slide-bg:#171b2b; --slide-ink:#f6f5ff; --slide-muted:#c5cadd; --slide-accent:#a89aff; }
+    .slide-canvas[data-theme="ocean"] { --slide-bg:#eaf6f7; --slide-ink:#15353e; --slide-muted:#4c6e76; --slide-accent:#078b91; }
+    .slide-canvas[data-theme="forest"] { --slide-bg:#eef4ed; --slide-ink:#21392a; --slide-muted:#637566; --slide-accent:#39865e; }
+    .slide-canvas[data-theme="sunset"] { --slide-bg:#fff3e9; --slide-ink:#422d32; --slide-muted:#795e5c; --slide-accent:#d66a45; }
+    .slide-canvas[data-theme="minimal"] { --slide-bg:#fff; --slide-ink:#222; --slide-muted:#666; --slide-accent:#262626; }
+    .message { display:none; max-width:1420px; margin:0 auto 14px; padding:11px 14px; border:1px solid #eed18b; border-radius:9px; color:#584819; background:#fff8e4; font-size:.85rem; line-height:1.45; }
+    .message.visible { display:block; }
+    .message.error { border-color:#efbec6; color:#8b2637; background:#fff2f4; }
+    .help { margin:14px 2px 0; color:#858b99; font-size:.72rem; line-height:1.5; }
+    .help strong { color:#686e7b; }
+    @media(max-width:760px) {
+      .topbar { gap:9px; flex-wrap:wrap; }
+      .deck-name { max-width:32vw; }
+      .status { order:3; width:100%; }
+      main { padding-top:13px; }
+      .layout { grid-template-columns:1fr; gap:15px; }
+      .sidebar { order:2; }
+      .slide-list { flex-direction:row; max-height:none; overflow-x:auto; padding-bottom:8px; }
+      .slide-row { flex:0 0 180px; grid-template-columns:22px minmax(0,1fr) 25px; }
+      .stage { min-height:0; }
+      .editor-meta { margin-bottom:8px; }
+    }
+    @media(max-width:480px) {
+      .topbar-divider { display:none; }
+      .deck-name { max-width:calc(100vw - 190px); }
+      .button { padding-inline:9px; }
+      .toolbar { gap:7px; }
+      .toolbar .tool-separator { display:none; }
+      .slide-canvas { padding:25px; }
+      .slide-canvas[data-layout="cover"] { padding-bottom:34px; }
+      .slide-canvas[data-layout="cover"] .body-input { max-width:100%; }
+      .stage { padding:11px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/tools.html" id="brand-link"><span class="brand-mark" aria-hidden="true">S</span>SyncSpace</a>
+    <span class="topbar-divider" aria-hidden="true"></span>
+    <span class="deck-name" id="deck-name">Loading presentation…</span>
+    <span class="spacer"></span>
+    <span class="status" id="sync-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="sync-label">Checking connection…</span></span>
+    <a class="button" id="back-link" href="/tools.html" aria-label="Back to workspace tools">← <span>Tools</span></a>
+  </header>
+  <main>
+    <div class="message" id="page-message" role="status" aria-live="polite"></div>
+    <section class="toolbar" aria-label="Presentation controls">
+      <div class="group"><button class="button primary" id="add-slide" type="button" aria-label="Add a slide">＋ Add slide</button><button class="button" id="duplicate-slide" type="button">Duplicate</button><button class="button danger" id="delete-slide" type="button">Delete</button></div>
+      <span class="tool-separator" aria-hidden="true"></span>
+      <div class="group"><label for="theme-select">Theme</label><select class="select" id="theme-select" aria-label="Presentation theme"><option value="violet">Violet Studio</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="sunset">Warm Sunset</option><option value="minimal">Paper Minimal</option></select></div>
+      <span class="tool-separator" aria-hidden="true"></span>
+      <div class="group"><button class="button" id="undo-button" type="button" aria-label="Undo your last edit" title="Undo (Ctrl/⌘ Z)" disabled>↶ Undo</button><button class="button" id="redo-button" type="button" aria-label="Redo your last edit" title="Redo (Ctrl/⌘ Shift Z)" disabled>↷ Redo</button></div>
+      <span class="spacer"></span><button class="button" id="export-pdf" type="button">↓ Export PDF</button>
+    </section>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Slide navigation">
+        <div class="sidebar-head"><h2>Slides</h2><span class="slide-count" id="slide-count">—</span></div>
+        <nav class="slide-list" id="slide-list" aria-label="Choose a slide"></nav>
+      </aside>
+      <section class="editor" aria-label="Slide editor">
+        <div class="editor-meta"><span id="slide-label">Slide —</span><span class="attribution" id="slide-attribution">Last edit details appear here</span><span class="permission" id="permission-badge">Checking access…</span></div>
+        <div class="stage">
+          <article class="slide-canvas" id="slide-canvas" data-theme="violet" data-layout="content" aria-label="Current presentation slide">
+            <p class="eyebrow" id="slide-eyebrow">SYNCSPACE PRESENTATION</p>
+            <textarea class="title-input" id="slide-title" rows="1" aria-label="Slide title" placeholder="Add a slide title"></textarea>
+            <textarea class="body-input" id="slide-body" rows="5" aria-label="Slide body" placeholder="Add a few supporting points"></textarea>
+            <div class="slide-footer" id="slide-footer">SyncSpace · 1</div>
+          </article>
+        </div>
+        <p class="help"><strong>Tip:</strong> Use the slide list to navigate. Reorder with the arrow buttons. Your changes are saved locally and synced when the connection returns. Export currently creates a PDF (not a PowerPoint/PPTX file).</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/src/slides-app.js"></script>
+</body>
+</html>
