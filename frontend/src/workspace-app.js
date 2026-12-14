@@ -93,6 +93,10 @@ function updateLinks() {
   const id = workspaceId();
   const room = roomId();
   const enabled = Boolean(id);
+  const toolsLink = byId('workspace-tools-link');
+  toolsLink.href = enabled ? `/tools.html?workspaceId=${encodeURIComponent(id)}&room=${encodeURIComponent(room)}` : '/tools.html';
+  toolsLink.setAttribute('aria-disabled', String(!enabled));
+  toolsLink.title = enabled ? 'Back to tools for this workspace' : 'Create or select a workspace first.';
   byId('workspace-tools-subtitle').textContent = enabled ? 'Choose a tool to open.' : 'Create a workspace first.';
   const links = [
     ['open-studio', enabled ? `/studio.html?workspaceId=${encodeURIComponent(id)}&room=${encodeURIComponent(room)}` : '/workspace.html'],

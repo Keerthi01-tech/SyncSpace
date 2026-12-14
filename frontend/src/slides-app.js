@@ -180,7 +180,7 @@ function renderSidebar() {
   ui.label.textContent = ids.length ? `Slide ${Math.max(1, ids.indexOf(currentSlideId) + 1)} of ${ids.length}` : "No slides yet";
   const empty = ids.length === 0;
   ui.duplicate.disabled = !canEdit || empty;
-  ui.remove.disabled = !canEdit || ids.length <= 1;
+  ui.remove.disabled = !canEdit || empty;
   ui.add.disabled = !canEdit;
 }
 function renderCurrentSlide() {
@@ -311,14 +311,14 @@ function duplicateSlide() {
 }
 function deleteSlide() {
   const ids = orderedIds();
-  if (!canEdit || !doc || !currentSlideId || ids.length <= 1) return;
+  if (!canEdit || !doc || !currentSlideId || !ids.length) return;
   const index = ids.indexOf(currentSlideId);
   const doomedId = currentSlideId;
   const title = getText(getSlide(), "title") || "Untitled slide";
   if (!window.confirm(`Delete “${title}”? This removes it from the shared deck.`)) return;
   doc.transact(() => {
     const latestIndex = orderedIds().indexOf(doomedId);
-    if (latestIndex >= 0 && orderedIds().length > 1) slideOrder.delete(latestIndex, 1);
+    if (latestIndex >= 0) slideOrder.delete(latestIndex, 1);
     slides.delete(doomedId);
   }, LOCAL);
   currentSlideId = ids[Math.max(0, index - 1)] === doomedId ? ids[index + 1] : ids[Math.max(0, index - 1)];

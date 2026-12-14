@@ -14,7 +14,7 @@ const $ = (id) => document.getElementById(id);
 const refs = {
   title: $("workspace-title"), role: $("role-badge"), sync: $("sync-status"), syncLabel: $("sync-label"),
   back: $("back-link"), offlineToggle: $("offline-toggle"), permission: $("edit-permission"), message: $("page-message"),
-  address: $("cell-address"), formula: $("formula-input"), latency: $("local-latency"),
+  address: $("cell-address"), formula: $("formula-input"), formulaPreset: $("formula-preset"), latency: $("local-latency"),
   undo: $("undo-button"), redo: $("redo-button"), clearCell: $("clear-cell-button"),
   resolveConflicts: $("resolve-conflict-button"), conflictPanel: $("conflict-panel"), conflictAddress: $("conflict-address"), conflictList: $("conflict-list"), combineConflict: $("combine-conflict-button"),
   xlsx: $("download-xlsx"), pdf: $("download-pdf"), print: $("print-sheet"),
@@ -38,6 +38,7 @@ let localPersistenceReady = false;
 let destroyed = false;
 let attributionForKey = null;
 let attributionRequestId = 0;
+let lastUndoCellKey = null;
 const cellAttributions = new Map();
 let attributionRefreshTimer = null;
 const cellInputs = new Map();
@@ -442,10 +443,27 @@ function updateFormulaBar() {
   refs.formula.readOnly = !canEdit;
   refs.formula.setAttribute("aria-label", `Formula bar value for selected cell ${cellKey(selected.row, selected.col)}`);
 }
+function beginCellUndoGroup(key) {
+  if (lastUndoCellKey !== null && lastUndoCellKey !== key) undoManager?.stopCapturing();
+  lastUndoCellKey = key;
+}
+function stopCellUndoGroup() {
+  undoManager?.stopCapturing();
+  lastUndoCellKey = null;
+}
+function undoSheet() {
+  stopCellUndoGroup();
+  undoManager?.undo();
+}
+function redoSheet() {
+  stopCellUndoGroup();
+  undoManager?.redo();
+}
 function writeCell(row, col, value) {
   if (!canEdit || !cells || row < 0 || row >= ROWS || col < 0 || col >= COLS) return;
   const key = cellKey(row, col);
   const normalized = String(value);
+  beginCellUndoGroup(key);
   const startedAt = performance.now();
   doc.transact(() => {
     if (normalized === "") cells.delete(key);
@@ -454,6 +472,21 @@ function writeCell(row, col, value) {
   recordLocalAttribution(key);
   const elapsed = Math.max(0, performance.now() - startedAt);
   refs.latency.textContent = `Local edit: ${elapsed < 1 ? "< 1 ms" : `${Math.round(elapsed)} ms`}`;
+}
+function insertFormula(name) {
+  if (!canEdit || !cells || !["SUM", "AVERAGE", "COUNT", "MIN", "MAX"].includes(name)) return;
+  stopCellUndoGroup();
+  const rangeStartRow = selected.row > 0 ? 0 : Math.min(ROWS - 1, selected.row + 1);
+  const rangeEndRow = selected.row > 0 ? selected.row - 1 : Math.min(ROWS - 1, selected.row + 1);
+  const first = cellKey(rangeStartRow, selected.col);
+  const last = cellKey(rangeEndRow, selected.col);
+  const formula = `=${name}(${first}:${last})`;
+  refs.formula.value = formula;
+  writeCell(selected.row, selected.col, formula);
+  refs.formula.focus();
+  refs.formula.setSelectionRange(formula.indexOf("(") + 1, formula.length - 1);
+  showMessage(`Inserted ${name} over ${first}:${last}. Edit the range in the formula bar if needed.`);
+  window.setTimeout(hideMessage, 3200);
 }
 function commitCell(row, col, value) {
   if (!canEdit || !cells) return;
@@ -467,7 +500,11 @@ function clearSelectedCell() {
   if (!canEdit || !cells) return;
   const address = cellKey(selected.row, selected.col);
   const current = cells.get(address);
-  if (current == null || current === "") return;
+  if (current == null || current === "") {
+    showMessage(`${address} is already empty.`);
+    window.setTimeout(hideMessage, 1800);
+    return;
+  }
   writeCell(selected.row, selected.col, "");
   showMessage(`Deleted ${address}. Use Undo to restore it.`);
   window.setTimeout(hideMessage, 2400);
@@ -490,14 +527,19 @@ function navigate(row, col, focus = true) {
   }
 }
 function onCellKeydown(event, row, col) {
+  if (event.altKey && !event.ctrlKey && !event.metaKey && ["=", "+"].includes(event.key)) {
+    event.preventDefault();
+    insertFormula("SUM");
+    return;
+  }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
     event.preventDefault();
-    if (event.shiftKey) undoManager?.redo(); else undoManager?.undo();
+    if (event.shiftKey) redoSheet(); else undoSheet();
     return;
   }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
     event.preventDefault();
-    undoManager?.redo();
+    redoSheet();
     return;
   }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "c") {
@@ -540,6 +582,7 @@ function pasteMatrix(text) {
   const top = selected.row;
   const left = selected.col;
   const changed = new Set();
+  stopCellUndoGroup();
   doc.transact(() => {
     matrix.forEach((line, rowOffset) => {
       line.forEach((value, colOffset) => {
@@ -556,6 +599,7 @@ function pasteMatrix(text) {
       });
     });
   }, LOCAL);
+  stopCellUndoGroup();
   for (const key of changed) recordLocalAttribution(key);
   refs.latency.textContent = `Local edit: < 1 ms`;
   const target = cellInputs.get(cellKey(top, left))?.input;
@@ -694,6 +738,7 @@ async function copySelection() {
 
 function bindSheetControls() {
   refs.formula.readOnly = !canEdit;
+  refs.formulaPreset.disabled = !canEdit;
   refs.clearCell.disabled = !canEdit;
   refs.formula.addEventListener("input", () => writeCell(selected.row, selected.col, refs.formula.value));
   refs.formula.addEventListener("keydown", (event) => {
@@ -705,10 +750,10 @@ function bindSheetControls() {
       refs.formula.blur();
     } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
       event.preventDefault();
-      if (event.shiftKey) undoManager?.redo(); else undoManager?.undo();
+      if (event.shiftKey) redoSheet(); else undoSheet();
     } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
       event.preventDefault();
-      undoManager?.redo();
+      redoSheet();
     } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "c") {
       // Native text copying is useful in the formula bar; leave it untouched.
     }
@@ -721,8 +766,13 @@ function bindSheetControls() {
     event.preventDefault();
     pasteMatrix(text);
   });
-  refs.undo.addEventListener("click", () => undoManager?.undo());
-  refs.redo.addEventListener("click", () => undoManager?.redo());
+  refs.undo.addEventListener("click", undoSheet);
+  refs.redo.addEventListener("click", redoSheet);
+  refs.formulaPreset.addEventListener("change", () => {
+    const name = refs.formulaPreset.value;
+    refs.formulaPreset.value = "";
+    if (name) insertFormula(name);
+  });
   refs.clearCell.addEventListener("click", clearSelectedCell);
   refs.resolveConflicts.addEventListener("click", () => refs.conflictPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   refs.offlineToggle.disabled = !provider;
@@ -784,7 +834,9 @@ let cellsObserver = null;
 let conflictsObserver = null;
 
 async function start() {
-  refs.back.href = workspaceId ? `/workspace.html?workspaceId=${encodeURIComponent(workspaceId)}` : "/workspace.html";
+  refs.back.href = workspaceId
+    ? `/tools.html?workspaceId=${encodeURIComponent(workspaceId)}&room=${encodeURIComponent(room || workspaceId.replace(/^SYNC_/, ""))}`
+    : "/tools.html";
   if (!workspaceId) {
     showMessage("This sheet needs a workspaceId in the URL. Open it from a workspace.", "error");
     refs.title.textContent = "Workspace not selected";
@@ -824,9 +876,11 @@ async function start() {
       undoManager.on("stack-item-added", updateUndoButtons);
       undoManager.on("stack-item-popped", updateUndoButtons);
       undoManager.on("stack-cleared", updateUndoButtons);
-      cellsObserver = (events, transaction) => {
+      cellsObserver = (eventOrEvents, transaction) => {
         if (!transaction.local) {
+          const events = Array.isArray(eventOrEvents) ? eventOrEvents : [eventOrEvents];
           for (const event of events) {
+            if (!event?.keysChanged) continue;
             for (const address of event.keysChanged) {
               const entry = cellInputs.get(address);
               const stored = cells.get(address);

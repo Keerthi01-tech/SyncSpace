@@ -17,6 +17,7 @@ let offlineQueueDbPromise = null;
 
 const elements = {
   backLink: document.getElementById("back-link"),
+  workspaceBackLink: document.getElementById("workspace-back-link"),
   userName: document.getElementById("user-name"),
   workspaceName: document.getElementById("workspace-name"),
   roleChip: document.getElementById("role-chip"),
@@ -282,7 +283,7 @@ function renderFiles() {
     meta.className = "file-meta";
     const filename = text(meta, "span", "filename", file.filename || "Untitled file");
     filename.title = file.filename || "Untitled file";
-    text(meta, "span", "file-sub", `${String(file.mime_type || "File")} · ${isEditableTextFile(file) ? "text editor available" : "download or preview"}`);
+    text(meta, "span", "file-sub", `${String(file.mime_type || "File")} · ${isEditableTextFile(file) ? "text editor available" : "Edit action available · format support varies"}`);
     info.append(meta);
     nameCell.append(info);
     row.append(nameCell);
@@ -306,8 +307,8 @@ function renderFiles() {
     const actionGroup = document.createElement("div");
     actionGroup.className = "row-actions";
     actionGroup.append(actionButton("View", "file-action-btn", () => previewFile(file), "Open a safe read-only preview when this file type is supported"));
-    if (state.role !== "viewer" && isEditableTextFile(file)) {
-      actionGroup.append(actionButton("Edit", "file-action-btn", () => editFile(file), "Edit a supported text file and save the result as an encrypted version"));
+    if (state.role !== "viewer") {
+      actionGroup.append(actionButton("Edit", "file-action-btn", () => editFile(file), isEditableTextFile(file) ? "Edit this text file and save a new encrypted version" : "Check whether this format can be edited safely in SyncSpace"));
     }
     actionGroup.append(actionButton("Download", "", () => downloadVersion(file, file.current_version_id), "Download the latest version"));
     if (state.role !== "viewer") {
@@ -431,7 +432,15 @@ async function previewFile(file) {
 }
 
 async function editFile(file) {
-  if (state.role === "viewer" || !isEditableTextFile(file)) return;
+  if (state.role === "viewer") {
+    showNotice("Viewer access is read-only. Ask the workspace Owner for Editor access to edit files.", "error");
+    return;
+  }
+  if (!isEditableTextFile(file)) {
+    const extension = String(file.filename || "").split(".").pop().toUpperCase() || "this";
+    showNotice(`SyncSpace cannot safely edit ${extension} files in the Files vault yet. The in-app file editor currently supports TXT, MD, CSV, JSON, and LOG. Download this file to edit it in its native application; Word, Excel, PowerPoint, and PDF editing requires a format-specific editor.`, "error");
+    return;
+  }
   if (!file.current_version_id) { showNotice("No saved file content is available to edit.", "error"); return; }
   elements.editTitle.textContent = `Edit ${file.filename || "text file"}`;
   elements.editText.value = "";
@@ -610,7 +619,9 @@ function setLoadingError(message) {
 
 async function initialize() {
   if (workspaceId) {
-    elements.backLink.href = `/workspace.html?workspaceId=${encodeURIComponent(workspaceId)}`;
+    const room = workspaceId.replace(/^SYNC_/, "");
+    elements.backLink.href = `/tools.html?workspaceId=${encodeURIComponent(workspaceId)}&room=${encodeURIComponent(room)}`;
+    elements.workspaceBackLink.href = `/workspace.html?workspaceId=${encodeURIComponent(workspaceId)}`;
   }
   if (!workspaceId) {
     elements.workspaceName.textContent = "Workspace not selected";
@@ -631,7 +642,7 @@ async function initialize() {
     const membership = Array.isArray(state.workspace?.members)
       ? state.workspace.members.find((member) => String(member.user_id) === String(state.user?.user_id))
       : null;
-    setRole(membership?.member_role || "viewer");
+    setRole(membership?.member_role || state.workspace?.member_role || state.workspace?.memberRole || "viewer");
     await loadFiles();
     if (navigator.onLine) await flushQueuedUploads();
   } catch (error) {

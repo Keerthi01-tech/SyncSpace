@@ -167,6 +167,7 @@ document.body.classList.toggle('viewer-mode', !canEdit);
 $("role-label").textContent = `${myRole[0].toUpperCase()}${myRole.slice(1)} access`;
 $("workspace-home").href = `/workspace.html?workspaceId=${encodeURIComponent(workspaceId)}`;
 $("back-workspace").href = `/workspace.html?workspaceId=${encodeURIComponent(workspaceId)}`;
+$("back-tools").href = `/tools.html?workspaceId=${encodeURIComponent(workspaceId)}&room=${encodeURIComponent(room)}`;
 if (!canEdit) {
   document.querySelectorAll('#tools button:not([data-tool="select"]), #props button, #undo, #redo, #dup, #delete, #reset-all, #toggle-net, #reactions button').forEach((button) => { button.disabled = true; });
 }

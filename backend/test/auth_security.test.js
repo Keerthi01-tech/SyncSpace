@@ -98,6 +98,8 @@ test('secure auth, role enforcement, trusted actor attribution, file encryption,
   const workspaceId = created.data.workspace.workspace_id;
   assert.notEqual(workspaceId, 'SPOOFED');
   const room = workspaceId.replace(/^SYNC_/, '');
+  const ownerWorkspaceDetails = await request(app.baseUrl, `/workspaces/${workspaceId}`, { cookie: owner.cookie });
+  assert.equal(ownerWorkspaceDetails.data.workspace.member_role, 'owner');
 
   const secondWorkspaceResponse = await request(app.baseUrl, '/workspaces', {
     method: 'POST', cookie: owner.cookie, body: { workspaceName: 'Separate Workspace' }
@@ -137,6 +139,8 @@ test('secure auth, role enforcement, trusted actor attribution, file encryption,
   const viewer = await register(app.baseUrl, 'viewer@example.test', 'Viewer Person', inviteToken);
   assert.equal(viewer.response.status, 201);
   assert.equal(viewer.data.joinedWorkspaceId, workspaceId);
+  const viewerWorkspaceDetails = await request(app.baseUrl, `/workspaces/${workspaceId}`, { cookie: viewer.cookie });
+  assert.equal(viewerWorkspaceDetails.data.workspace.member_role, 'viewer');
 
   const editorInviteResponse = await request(app.baseUrl, `/workspaces/${workspaceId}/invites`, {
     method: 'POST', cookie: owner.cookie, body: { role: 'editor', expiresInHours: 24 }

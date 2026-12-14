@@ -548,7 +548,7 @@ function bindControls() {
     markEdited();
   });
   const format = (name, value) => applyFormatting(name, value);
-  for (const button of [ui.bold, ui.italic, ui.underline]) button.addEventListener("mousedown", (event) => event.preventDefault());
+  for (const button of [ui.remove, ui.bold, ui.italic, ui.underline]) button.addEventListener("mousedown", (event) => event.preventDefault());
   ui.bold.addEventListener("click", () => format("bold", true));
   ui.italic.addEventListener("click", () => format("italic", true));
   ui.underline.addEventListener("click", () => format("underline", true));

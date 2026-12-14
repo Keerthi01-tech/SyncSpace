@@ -45,11 +45,12 @@
       .button.tool { min-height: 31px; padding: 4px 10px; font-size: .78rem; }
       .toolbar-hint { flex: 0 0 100%; padding-left: 2px; color: var(--muted); font-size: .72rem; line-height: 1.35; }
       .address-box { display: flex; align-items: center; min-width: 62px; height: 31px; justify-content: center; padding: 0 10px; border: 2px solid var(--ink); border-radius: 7px; background: #fff3b0; font: 750 .82rem ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .formula-row { display: grid; grid-template-columns: minmax(72px, 110px) 34px minmax(0, 1fr); align-items: center; gap: 8px; padding: 10px clamp(12px, 3vw, 30px); border-bottom: 2px solid var(--ink); background: #fff; }
+      .formula-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px clamp(12px, 3vw, 30px); border-bottom: 2px solid var(--ink); background: #fff; }
       .formula-label { color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
       .fx { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 7px; background: #e9e2ff; font-weight: 850; font-style: italic; }
-      #formula-input { width: 100%; min-width: 0; height: 36px; padding: 6px 10px; border: 2px solid #d9d5cb; border-radius: 8px; color: var(--ink); background: #fff; font: 500 .9rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+      #formula-input { flex: 1 1 240px; width: 100%; min-width: 140px; height: 36px; padding: 6px 10px; border: 2px solid #d9d5cb; border-radius: 8px; color: var(--ink); background: #fff; font: 500 .9rem ui-monospace, SFMono-Regular, Menlo, monospace; }
       #formula-input:focus { border-color: var(--purple); }
+      #formula-preset { min-width: 170px; height: 36px; padding: 4px 8px; border: 2px solid #d9d5cb; border-radius: 8px; background: #fff; color: var(--ink); font-size: .82rem; }
       .conflict-panel { margin:10px clamp(12px,3vw,30px) 0; padding:12px; border:2px solid #8b2637; border-radius:10px; background:#fff5f5; }
       .conflict-panel h2 { margin:0 0 8px; font-size:.95rem; }
       .conflict-list { display:grid; gap:7px; margin:0; padding:0; list-style:none; }
@@ -128,7 +129,7 @@
       <span class="pill role" id="role-badge" aria-label="Your workspace role">Checking role…</span>
       <span class="pill syncing" id="sync-status" role="status" aria-live="polite"><span class="state-dot" aria-hidden="true"></span><span id="sync-label">Connecting…</span></span>
       <button class="button secondary" id="offline-toggle" type="button" title="Disconnect this tab to test local editing; changes will sync when you reconnect" disabled>Test offline</button>
-      <a class="button secondary" id="back-link" href="/workspace.html" aria-label="Back to workspace">← <span>Workspace</span></a>
+      <a class="button secondary" id="back-link" href="/tools.html" aria-label="Back to tools">← <span>Tools</span></a>
     </header>
 
     <nav class="toolbar" aria-label="Spreadsheet actions">
@@ -156,6 +157,15 @@
       <label class="formula-label" for="formula-input">Cell value</label>
       <span class="fx" aria-hidden="true">fx</span>
       <input id="formula-input" type="text" autocomplete="off" spellcheck="false" aria-label="Formula bar value for the selected cell" placeholder="Type a value or formula such as =SUM(A1:A3)" />
+        <label class="formula-label" for="formula-preset">Insert formula</label>
+        <select id="formula-preset" aria-label="Choose a spreadsheet formula. Alt plus equals inserts SUM." title="Shortcut: Alt+= inserts SUM">
+        <option value="">Choose…</option>
+        <option value="SUM">SUM — total</option>
+        <option value="AVERAGE">AVERAGE — mean</option>
+        <option value="COUNT">COUNT — numeric cells</option>
+        <option value="MIN">MIN — smallest</option>
+        <option value="MAX">MAX — largest</option>
+      </select>
     </section>
 
     <section class="conflict-panel" id="conflict-panel" aria-live="polite" hidden>
