@@ -653,7 +653,8 @@ export function createApiRouter(services) {
   });
 
   router.put('/workspaces/:workspaceId/files/:fileId', requireWorkspaceMember, express.raw({ type: 'application/octet-stream', limit: '10mb' }), (req, res) => {
-    const result = fileVaultService.saveEditedVersion(req.params.workspaceId, req.params.fileId, req.auth.user_id, req.body || Buffer.alloc(0));
+    const expectedVersionId = String(req.get('if-match') || '').replace(/^"|"$/g, '') || null;
+    const result = fileVaultService.saveEditedVersion(req.params.workspaceId, req.params.fileId, req.auth.user_id, req.body || Buffer.alloc(0), expectedVersionId);
     res.status(201).json(result);
   });
 

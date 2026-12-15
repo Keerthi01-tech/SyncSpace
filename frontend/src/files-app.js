@@ -1,6 +1,6 @@
+import { openOfflineVault } from "./offline-vault.js";
+
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
-const OFFLINE_QUEUE_DB = "syncspace-offline-file-uploads-v1";
-const OFFLINE_QUEUE_STORE = "pending";
 const query = new URLSearchParams(window.location.search);
 const workspaceId = query.get("workspaceId");
 const apiBase = `/api/workspaces/${encodeURIComponent(workspaceId || "")}`;
@@ -13,7 +13,7 @@ const state = {
   busy: false,
   flushingQueue: false,
 };
-let offlineQueueDbPromise = null;
+let offlineVault = null;
 
 const elements = {
   backLink: document.getElementById("back-link"),
@@ -62,7 +62,9 @@ async function request(url, options = {}) {
   });
   if (response.status === 401) {
     redirectToAuth();
-    throw new Error("Your session has expired. Redirecting to sign in…");
+    const error = new Error("Your session has expired. Redirecting to sign in…");
+    error.status = 401;
+    throw error;
   }
   if (!response.ok) {
     let detail = "";
@@ -82,75 +84,36 @@ async function requestJson(url, options) {
   return response.json();
 }
 
-function openOfflineQueueDb() {
-  if (offlineQueueDbPromise) return offlineQueueDbPromise;
-  offlineQueueDbPromise = new Promise((resolve, reject) => {
-    const open = indexedDB.open(OFFLINE_QUEUE_DB, 1);
-    open.onupgradeneeded = () => {
-      const db = open.result;
-      if (!db.objectStoreNames.contains(OFFLINE_QUEUE_STORE)) {
-        const store = db.createObjectStore(OFFLINE_QUEUE_STORE, { keyPath: "id" });
-        store.createIndex("workspaceId", "workspaceId", { unique: false });
-      }
-    };
-    open.onsuccess = () => resolve(open.result);
-    open.onerror = () => reject(open.error || new Error("Offline upload storage could not be opened."));
-    open.onblocked = () => reject(new Error("Offline upload storage is blocked by another tab."));
-  });
-  return offlineQueueDbPromise;
-}
-
 function offlineUploadId() {
   return globalThis.crypto?.randomUUID?.() || `upload-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 async function queueOfflineFile(file) {
-  if (!("indexedDB" in window)) throw new Error("This browser does not support saving uploads for offline retry.");
+  if (!offlineVault) throw new Error("Unlock the encrypted local vault before queuing a file offline.");
   try { await navigator.storage?.persist?.(); } catch { /* Best-effort request for persistent browser storage. */ }
-  const estimate = await navigator.storage?.estimate?.().catch(() => null);
-  if (estimate?.quota && estimate.quota - (estimate.usage || 0) < file.size + 1024 * 1024) {
-    throw new Error("There is not enough browser storage space to queue this file offline.");
-  }
-  const db = await openOfflineQueueDb();
-  const item = {
-    id: offlineUploadId(),
-    workspaceId: String(workspaceId),
-    ownerUserId: String(state.user?.user_id || ""),
-    filename: String(file.name || "file"),
-    mimeType: file.type || "application/octet-stream",
-    blob: file,
-    queuedAt: new Date().toISOString(),
-  };
-  await new Promise((resolve, reject) => {
-    const transaction = db.transaction(OFFLINE_QUEUE_STORE, "readwrite");
-    transaction.objectStore(OFFLINE_QUEUE_STORE).put(item);
-    transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error || new Error("The file could not be saved for offline upload."));
-    transaction.onabort = () => reject(transaction.error || new Error("The offline upload save was cancelled."));
-  });
+  const id = offlineUploadId();
+  const vaultKey = `pending-upload-${id}`;
+  const metadata = { pendingUpload: true, filename: String(file.name || "file"), mime_type: file.type || "application/octet-stream", queuedAt: new Date().toISOString() };
+  await offlineVault.putFile(vaultKey, metadata, new Uint8Array(await file.arrayBuffer()));
+  const snapshot = await offlineVault.getWorkspace() || {};
+  const pendingUploads = Array.isArray(snapshot.pendingUploads) ? snapshot.pendingUploads : [];
+  pendingUploads.push({ id, vaultKey, filename: metadata.filename, mimeType: metadata.mime_type, queuedAt: metadata.queuedAt, ownerUserId: String(state.user?.user_id || "") });
+  await offlineVault.putWorkspace({ ...snapshot, pendingUploads });
 }
 
 async function getQueuedUploads() {
-  const db = await openOfflineQueueDb();
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(OFFLINE_QUEUE_STORE, "readonly");
-    const get = transaction.objectStore(OFFLINE_QUEUE_STORE).index("workspaceId").getAll(String(workspaceId));
-    get.onsuccess = () => {
-      const activeUserId = String(state.user?.user_id || "");
-      resolve((get.result || []).filter((item) => activeUserId && String(item.ownerUserId || "") === activeUserId));
-    };
-    get.onerror = () => reject(get.error || new Error("Queued uploads could not be listed."));
-  });
+  if (!offlineVault) return [];
+  const snapshot = await offlineVault.getWorkspace();
+  const activeUserId = String(state.user?.user_id || "");
+  return (Array.isArray(snapshot?.pendingUploads) ? snapshot.pendingUploads : []).filter((item) => activeUserId && String(item.ownerUserId || "") === activeUserId);
 }
 
 async function removeQueuedUpload(id) {
-  const db = await openOfflineQueueDb();
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction(OFFLINE_QUEUE_STORE, "readwrite");
-    transaction.objectStore(OFFLINE_QUEUE_STORE).delete(id);
-    transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error || new Error("The uploaded file could not be removed from the local queue."));
-  });
+  const snapshot = await offlineVault.getWorkspace() || {};
+  const pendingUploads = Array.isArray(snapshot.pendingUploads) ? snapshot.pendingUploads : [];
+  const item = pendingUploads.find((entry) => entry.id === id);
+  if (item?.vaultKey) await offlineVault.putFile(item.vaultKey, { removed: true, removedAt: new Date().toISOString() }, new Uint8Array());
+  await offlineVault.putWorkspace({ ...snapshot, pendingUploads: pendingUploads.filter((entry) => entry.id !== id) });
 }
 
 function uploadRequest(filename, mimeType, blob) {
@@ -222,11 +185,6 @@ function fileKind(file) {
   return { label: extension && extension !== String(file.filename || "").toLowerCase() ? extension.slice(0, 4).toUpperCase() : "FILE", className: "" };
 }
 
-function isEditableTextFile(file) {
-  const extension = String(file.filename || "").split(".").pop().toLowerCase();
-  return ["txt", "md", "csv", "log", "json"].includes(extension);
-}
-
 function actionButton(label, className, onClick, title) {
   const button = document.createElement("button");
   button.type = "button";
@@ -283,7 +241,7 @@ function renderFiles() {
     meta.className = "file-meta";
     const filename = text(meta, "span", "filename", file.filename || "Untitled file");
     filename.title = file.filename || "Untitled file";
-    text(meta, "span", "file-sub", `${String(file.mime_type || "File")} · ${isEditableTextFile(file) ? "text editor available" : "Edit action available · format support varies"}`);
+    text(meta, "span", "file-sub", `${String(file.mime_type || "File")} · edit in SyncSpace · format support varies`);
     info.append(meta);
     nameCell.append(info);
     row.append(nameCell);
@@ -307,8 +265,9 @@ function renderFiles() {
     const actionGroup = document.createElement("div");
     actionGroup.className = "row-actions";
     actionGroup.append(actionButton("View", "file-action-btn", () => previewFile(file), "Open a safe read-only preview when this file type is supported"));
+    actionGroup.append(actionButton("Cache offline", "file-action-btn", () => cacheFileOffline(file), "Store an encrypted local copy for offline editing"));
     if (state.role !== "viewer") {
-      actionGroup.append(actionButton("Edit", "file-action-btn", () => editFile(file), isEditableTextFile(file) ? "Edit this text file and save a new encrypted version" : "Check whether this format can be edited safely in SyncSpace"));
+      actionGroup.append(actionButton("Edit", "file-action-btn", () => editFile(file), "Open the collaborative format-aware editor"));
     }
     actionGroup.append(actionButton("Download", "", () => downloadVersion(file, file.current_version_id), "Download the latest version"));
     if (state.role !== "viewer") {
@@ -327,6 +286,13 @@ async function loadFiles() {
   const data = await requestJson(`${apiBase}/files`);
   state.files = Array.isArray(data.files) ? data.files : [];
   renderFiles();
+  if (offlineVault && state.user && state.workspace) {
+    try {
+      await offlineVault.putWorkspace({ workspaceId, user: state.user, workspace: state.workspace, role: state.role, files: state.files, pendingUploads: (await offlineVault.getWorkspace())?.pendingUploads || [], cachedAt: new Date().toISOString() });
+    } catch (error) {
+      showNotice(`The file list loaded, but its offline copy could not be saved: ${error.message || "local storage error"}`, "error");
+    }
+  }
 }
 
 function parseFilenameFromHeader(header) {
@@ -431,34 +397,30 @@ async function previewFile(file) {
   }
 }
 
+async function cacheFileOffline(file) {
+  if (!offlineVault) { showNotice("Unlock the encrypted offline vault first by reopening Files.", "error"); return; }
+  if (!file.current_version_id) { showNotice("No saved file version is available to cache.", "error"); return; }
+  try {
+    const response = await request(`${apiBase}/files/${encodeURIComponent(file.file_id)}/versions/${encodeURIComponent(file.current_version_id)}`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    await offlineVault.putFile(file.file_id, { ...file, pendingUpload: false, pendingBytes: false, baselineVersionId: file.current_version_id, cachedAt: new Date().toISOString() }, bytes);
+    showNotice(`${file.filename || "File"} is now available offline in this browser’s encrypted vault.`, "success");
+  } catch (error) { showNotice(error.message || "The file could not be cached offline.", "error"); }
+}
+
 async function editFile(file) {
   if (state.role === "viewer") {
     showNotice("Viewer access is read-only. Ask the workspace Owner for Editor access to edit files.", "error");
     return;
   }
-  if (!isEditableTextFile(file)) {
-    const extension = String(file.filename || "").split(".").pop().toUpperCase() || "this";
-    showNotice(`SyncSpace cannot safely edit ${extension} files in the Files vault yet. The in-app file editor currently supports TXT, MD, CSV, JSON, and LOG. Download this file to edit it in its native application; Word, Excel, PowerPoint, and PDF editing requires a format-specific editor.`, "error");
-    return;
-  }
   if (!file.current_version_id) { showNotice("No saved file content is available to edit.", "error"); return; }
-  elements.editTitle.textContent = `Edit ${file.filename || "text file"}`;
-  elements.editText.value = "";
-  elements.saveEdit.disabled = true;
-  elements.saveEdit.textContent = "Loading…";
-  if (!elements.editDialog.open) elements.editDialog.showModal();
-  try {
-    const response = await request(`${apiBase}/files/${encodeURIComponent(file.file_id)}/versions/${encodeURIComponent(file.current_version_id)}`);
-    const blob = await response.blob();
-    if (blob.size > 5 * 1024 * 1024) throw new Error("Text editing is limited to 5 MB for browser responsiveness.");
-    elements.editText.value = await blob.text();
-    state.activeFile = file;
-    elements.saveEdit.disabled = false;
-    elements.saveEdit.textContent = "Save changes";
-  } catch (error) {
-    elements.editDialog.close();
-    showNotice(error.message || "This file could not be opened in the text editor.", "error");
+  if (!navigator.onLine) {
+    const cached = await offlineVault?.getFile(file.file_id).catch(() => null);
+    if (!cached) { showNotice("This file is not cached on this device. Reconnect and choose Cache offline before disconnecting.", "error"); return; }
   }
+  const room = workspaceId.replace(/^SYNC_/, "");
+  const editorUrl = `/file-editor.html?workspaceId=${encodeURIComponent(workspaceId)}&room=${encodeURIComponent(room)}&fileId=${encodeURIComponent(file.file_id)}`;
+  window.location.assign(editorUrl);
 }
 
 async function saveEditedFile() {
@@ -515,15 +477,17 @@ async function flushQueuedUploads() {
   let uploaded = 0;
   let failure = "";
   try {
-    const queued = await getQueuedUploads();
-    queued.sort((left, right) => String(left.queuedAt).localeCompare(String(right.queuedAt)));
-    for (const item of queued) {
-      if (!navigator.onLine) break;
-      showNotice(`Uploading saved offline file: ${item.filename}`);
-      try {
-        await uploadRequest(item.filename, item.mimeType, item.blob);
-        await removeQueuedUpload(item.id);
-        uploaded += 1;
+      const queued = await getQueuedUploads();
+      queued.sort((left, right) => String(left.queuedAt).localeCompare(String(right.queuedAt)));
+      for (const item of queued) {
+        if (!navigator.onLine) break;
+        showNotice(`Uploading saved offline file: ${item.filename}`);
+        try {
+          const cached = await offlineVault.getFile(item.vaultKey);
+          if (!cached || !cached.metadata?.pendingUpload) throw new Error("The encrypted offline upload is missing or damaged.");
+          await uploadRequest(item.filename, item.mimeType, new Blob([cached.bytes], { type: item.mimeType }));
+          await removeQueuedUpload(item.id);
+          uploaded += 1;
       } catch (error) {
         failure = `${item.filename}: ${error.message || "upload failed"}`;
         break;
@@ -617,6 +581,17 @@ function setLoadingError(message) {
   elements.fileContent.append(stateNode);
 }
 
+async function unlockOfflineVault(required = false) {
+  if (offlineVault) return true;
+  const passphrase = window.prompt("Set or enter your local Offline Vault passphrase (12 or more characters). It stays in this browser and is not sent to SyncSpace.");
+  if (!passphrase) {
+    if (required) throw new Error("A local vault passphrase is required to view cached files while offline.");
+    return false;
+  }
+  offlineVault = await openOfflineVault({ workspaceId, userId: "local-device", passphrase });
+  return true;
+}
+
 async function initialize() {
   if (workspaceId) {
     const room = workspaceId.replace(/^SYNC_/, "");
@@ -631,24 +606,48 @@ async function initialize() {
     return;
   }
 
-  try {
-    const meData = await requestJson("/api/auth/me");
-    state.user = meData.user || null;
-    elements.userName.textContent = state.user?.display_name || state.user?.email || "Workspace member";
+  let onlineError = null;
+  if (navigator.onLine) {
+    try {
+      const meData = await requestJson("/api/auth/me");
+      state.user = meData.user || null;
+      elements.userName.textContent = state.user?.display_name || state.user?.email || "Workspace member";
+      const workspaceData = await requestJson(`${apiBase}`);
+      state.workspace = workspaceData.workspace || null;
+      elements.workspaceName.textContent = state.workspace?.workspace_name || "Workspace";
+      const membership = Array.isArray(state.workspace?.members)
+        ? state.workspace.members.find((member) => String(member.user_id) === String(state.user?.user_id))
+        : null;
+      setRole(membership?.member_role || state.workspace?.member_role || state.workspace?.memberRole || "viewer");
+      try { await unlockOfflineVault(false); }
+      catch (error) { showNotice(`Files are online, but local offline encryption is unavailable: ${error.message || "vault unlock failed"}`, "error"); }
+      await loadFiles();
+      await flushQueuedUploads();
+      return;
+    } catch (error) {
+      onlineError = error;
+      if (window.location.pathname === "/auth.html" || error.status === 401) return;
+    }
+  }
 
-    const workspaceData = await requestJson(`${apiBase}`);
-    state.workspace = workspaceData.workspace || null;
-    elements.workspaceName.textContent = state.workspace?.workspace_name || "Workspace";
-    const membership = Array.isArray(state.workspace?.members)
-      ? state.workspace.members.find((member) => String(member.user_id) === String(state.user?.user_id))
-      : null;
-    setRole(membership?.member_role || state.workspace?.member_role || state.workspace?.memberRole || "viewer");
-    await loadFiles();
-    if (navigator.onLine) await flushQueuedUploads();
+  try {
+    await unlockOfflineVault(true);
+    const snapshot = await offlineVault.getWorkspace();
+    if (!snapshot || String(snapshot.workspaceId || "") !== String(workspaceId) || !snapshot.workspace || !snapshot.user) {
+      throw onlineError || new Error("No cached workspace is available. Open Files while connected once, then cache files for offline use.");
+    }
+    state.user = snapshot.user;
+    state.workspace = snapshot.workspace;
+    elements.userName.textContent = state.user.display_name || state.user.email || "Offline user";
+    elements.workspaceName.textContent = state.workspace.workspace_name || "Workspace";
+    setRole(snapshot.role || "viewer");
+    state.files = Array.isArray(snapshot.files) ? snapshot.files : [];
+    renderFiles();
+    showNotice("Offline mode: cached files can be opened locally. Live collaboration and server updates resume after reconnecting.");
   } catch (error) {
-    if (window.location.pathname === "/auth.html") return;
-    showNotice(error.message || "The workspace could not be loaded. Please try again.", "error");
-    setLoadingError(error.message || "The workspace could not be loaded. Please try again.");
+    const detail = error.message || onlineError?.message || "The workspace could not be loaded.";
+    showNotice(detail, "error");
+    setLoadingError(detail);
   }
 }
 

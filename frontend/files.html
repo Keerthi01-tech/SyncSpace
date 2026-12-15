@@ -202,7 +202,7 @@
         <div>
           <p class="eyebrow">Your team's shared space</p>
           <h1 id="page-title">The <span class="hero-mark">file vault</span></h1>
-          <p class="subtitle">Upload shared project files, preview supported formats, edit supported text files, or download originals. Edit is shown for every file; format support varies.</p>
+          <p class="subtitle">Upload shared files, keep encrypted copies on this device, and edit common DOCX, XLSX, PPTX, PDF, and text content in SyncSpace. Layout and advanced features may change.</p>
         </div>
         <div class="hero-note"><span class="spark" aria-hidden="true">✦</span><span>One tidy home for the files behind your best ideas.</span></div>
       </section>
@@ -222,7 +222,7 @@
         <div class="drop-copy">
           <p class="drop-title">Drop files here to add them to this workspace</p>
           <p class="drop-help">Or choose from your device · <strong>Up to 10 MB per file</strong></p>
-          <p class="drop-help">Offline uploads queue on this device; they are not encrypted until uploaded. Avoid shared computers.</p>
+          <p class="drop-help">Offline uploads and cached files are encrypted in this browser with your local passphrase. Reconnect to upload or sync.</p>
         </div>
         <span class="drop-spacer"></span>
         <button class="primary-btn" id="choose-files" type="button"><span aria-hidden="true">＋</span> Choose files</button>
@@ -245,7 +245,7 @@
         </div>
       </section>
 
-      <p class="footer-note"><span aria-hidden="true">ⓘ</span><span><strong>About file security:</strong> files are encrypted at rest while stored. This protects stored data, but is not end-to-end encryption.</span></p>
+      <p class="footer-note"><span aria-hidden="true">ⓘ</span><span><strong>About file security:</strong> server files are encrypted at rest. Local offline copies use a passphrase-derived AES-GCM key. This is not end-to-end encryption; on a shared device, keep the passphrase private. Offline changes stay local until reconnection.</span></p>
     </main>
 
     <dialog class="modal preview-modal" id="preview-dialog" aria-labelledby="preview-title">
@@ -268,6 +268,7 @@
       </div>
     </dialog>
 
+    <script type="module" src="/src/register-offline.js"></script>
     <script type="module" src="/src/files-app.js"></script>
   </body>
 </html>

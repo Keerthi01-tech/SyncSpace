@@ -179,12 +179,12 @@ export class FileVaultService {
     };
   }
 
-  saveEditedVersion(workspaceId, fileId, userId, input) {
+  saveEditedVersion(workspaceId, fileId, userId, input, expectedVersionId = null) {
     const data = Buffer.isBuffer(input) ? input : Buffer.from(input || []);
     if (data.length > MAX_FILE_BYTES) throw new HttpError(413, 'Files are limited to 10 MB in this prototype.', 'FILE_TOO_LARGE');
     const file = this.db.prepare('SELECT filename,mime_type FROM vault_files WHERE file_id=? AND workspace_id=? AND deleted_at_utc IS NULL').get(fileId, workspaceId);
     if (!file) throw new HttpError(404, 'File not found.', 'NOT_FOUND');
-    const version = this._createVersion(workspaceId, fileId, userId, data);
+    const version = this._createVersion(workspaceId, fileId, userId, data, expectedVersionId);
     this.authService.recordAudit({ workspaceId, userId, action: 'file.edited', resourceType: 'file', resourceId: fileId, detail: { filename: file.filename, versionNo: version.version_no, sizeBytes: data.length } });
     return { file: { file_id: fileId, filename: file.filename, mime_type: file.mime_type }, version };
   }
@@ -229,23 +229,31 @@ export class FileVaultService {
     return { version: created };
   }
 
-  _createVersion(workspaceId, fileId, userId, data) {
-    const createdAt = nowIso();
-    const versionNo = this.db.prepare('SELECT COALESCE(MAX(version_no),0)+1 AS next_no FROM vault_file_versions WHERE file_id=?').get(fileId).next_no;
-    const versionId = newId('FVER');
-    const storageKey = `${fileId}/${versionId}.bin`;
-    const encrypted = this._encrypt(data);
-    const storagePath = this._getStoragePath(storageKey);
-    fs.mkdirSync(path.dirname(storagePath), { recursive: true, mode: 0o700 });
-    fs.writeFileSync(storagePath, encrypted.encrypted, { mode: 0o600, flag: 'wx' });
+  _createVersion(workspaceId, fileId, userId, data, expectedVersionId = null) {
+    let storagePath = null;
+    this.db.exec('BEGIN IMMEDIATE');
     try {
+      const latest = this.db.prepare('SELECT version_id,version_no FROM vault_file_versions WHERE file_id=? ORDER BY version_no DESC LIMIT 1').get(fileId);
+      if (expectedVersionId && latest?.version_id !== expectedVersionId) {
+        throw new HttpError(409, 'A newer file version exists. Keep your local edit and review the latest shared version before saving again.', 'FILE_VERSION_CONFLICT');
+      }
+      const createdAt = nowIso();
+      const versionNo = (latest?.version_no || 0) + 1;
+      const versionId = newId('FVER');
+      const storageKey = `${fileId}/${versionId}.bin`;
+      const encrypted = this._encrypt(data);
+      storagePath = this._getStoragePath(storageKey);
+      fs.mkdirSync(path.dirname(storagePath), { recursive: true, mode: 0o700 });
+      fs.writeFileSync(storagePath, encrypted.encrypted, { mode: 0o600, flag: 'wx' });
       this.db.prepare(`INSERT INTO vault_file_versions(version_id,file_id,version_no,storage_key,wrapped_key,ciphertext_sha256,size_bytes,created_by_user_id,created_at_utc) VALUES (?,?,?,?,?,?,?,?,?)`)
         .run(versionId, fileId, versionNo, storageKey, encrypted.wrappedKey, sha256(encrypted.encrypted), data.length, userId, createdAt);
+      this.db.exec('COMMIT');
+      return { version_id: versionId, version_no: versionNo, size_bytes: data.length, created_at_utc: createdAt };
     } catch (error) {
-      try { fs.unlinkSync(storagePath); } catch { /* ignore */ }
+      try { this.db.exec('ROLLBACK'); } catch { /* Preserve the original error if rollback fails. */ }
+      if (storagePath) try { fs.unlinkSync(storagePath); } catch { /* ignore cleanup errors */ }
       throw error;
     }
-    return { version_id: versionId, version_no: versionNo, size_bytes: data.length, created_at_utc: createdAt };
   }
 }
 

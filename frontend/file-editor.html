@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf5" />
+    <title>File editor · SyncSpace</title>
+    <style>
+      * { box-sizing: border-box; }
+      :root { color-scheme: light; --paper:#fdfbf5; --ink:#1b1b1f; --muted:#6b6b76; --purple:#7c5cff; --yellow:#ffd84d; --line:#e7e2d5; }
+      body { min-height:100vh; margin:0; color:var(--ink); font-family:"Segoe UI",Arial,sans-serif; background:var(--paper) radial-gradient(#d9d4c5 1.1px,transparent 1.1px) 0 0 / 26px 26px; }
+      button,select,textarea { font:inherit; }
+      button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible { outline:3px solid var(--purple); outline-offset:2px; }
+      .topbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; min-height:66px; padding:10px clamp(14px,4vw,42px); border-bottom:2px solid var(--ink); background:rgba(253,251,245,.97); }
+      .brand { color:var(--ink); font-size:1.08rem; font-weight:900; text-decoration:none; white-space:nowrap; }
+      .brand-mark { display:inline-block; width:13px; height:13px; margin-right:8px; border-radius:4px; background:var(--purple); transform:rotate(12deg); }
+      .grow { flex:1; }
+      .button { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:7px 12px; border:2px solid var(--ink); border-radius:9px; color:var(--ink); background:#fff; font-weight:750; text-decoration:none; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+      .button.primary { color:white; background:var(--ink); box-shadow:2px 2px 0 var(--purple); }
+      .button:disabled { opacity:.48; cursor:not-allowed; }
+      main { width:min(1120px,calc(100% - 28px)); margin:0 auto; padding:25px 0 50px; }
+      .heading { display:flex; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+      .heading-copy { flex:1; min-width:230px; }
+      h1 { margin:0; font-size:clamp(1.55rem,4vw,2.25rem); letter-spacing:-.04em; overflow-wrap:anywhere; }
+      .sub { margin:7px 0 0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+      .badges { display:flex; flex-wrap:wrap; gap:7px; }
+      .badge { display:inline-flex; align-items:center; min-height:28px; padding:4px 9px; border:1px solid var(--ink); border-radius:99px; background:white; font-size:.75rem; font-weight:800; }
+      .badge.online { background:#dcf5e5; } .badge.offline { background:#fff1bf; } .badge.error { background:#ffe1e1; }
+      .warning,.message { display:none; margin:12px 0; padding:11px 13px; border:1px solid #c9bd8e; border-radius:9px; background:#fff9df; font-size:.84rem; line-height:1.5; }
+      .warning.visible,.message.visible { display:block; }
+      .message.error { border-color:#d48b8b; background:#fff0f0; }
+      .toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px; border:2px solid var(--ink); border-radius:12px 12px 0 0; background:#f1edff; }
+      .toolbar label { display:flex; align-items:center; gap:7px; font-size:.78rem; font-weight:800; }
+      select { min-height:36px; padding:5px 9px; border:1.5px solid var(--ink); border-radius:8px; background:#fff; }
+      .spacer { flex:1; }
+      .editor-wrap { padding:16px; border:2px solid var(--ink); border-top:0; border-radius:0 0 12px 12px; background:#fff; box-shadow:4px 4px 0 var(--ink); }
+      .editor-label { display:flex; justify-content:space-between; gap:10px; margin-bottom:9px; color:var(--muted); font-size:.78rem; font-weight:750; }
+      #content-editor { display:block; width:100%; min-height:58vh; resize:vertical; padding:16px; border:1px solid var(--line); border-radius:8px; background:#fffefb; color:var(--ink); font: .92rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:4; }
+      #content-editor[readonly] { background:#f7f5f0; }
+      .preview { margin-top:14px; }
+      .preview[hidden] { display:none; }
+      .preview h2 { margin:0 0 8px; font-size:.95rem; }
+      #pdf-preview { width:100%; height:min(70vh,760px); border:1px solid var(--line); background:#f5f3ed; }
+      .foot { margin-top:14px; color:var(--muted); font-size:.78rem; line-height:1.5; }
+      @media(max-width:650px) { .topbar { gap:8px; } .grow { flex-basis:100%; height:0; } .button { flex:1; } .toolbar .spacer { display:none; } .editor-wrap { padding:10px; } #content-editor { min-height:52vh; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/workspace.html"><span class="brand-mark" aria-hidden="true"></span>SyncSpace</a>
+      <span class="grow"></span>
+      <a class="button" id="back-files" href="/files.html">← Files</a>
+      <a class="button" id="back-tools" href="/tools.html">← Tools</a>
+    </header>
+    <main>
+      <section class="heading">
+        <div class="heading-copy">
+          <h1 id="file-title">Opening file…</h1>
+          <p class="sub" id="file-description">Importing common document content into the collaborative editor.</p>
+        </div>
+        <div class="badges" aria-label="Editor status"><span class="badge" id="role-badge">Checking access…</span><span class="badge" id="local-badge">Local copy: checking</span><span class="badge" id="sync-badge">Sync: connecting</span></div>
+      </section>
+      <div class="warning visible" id="format-warning"><strong>Format note:</strong> imported content is edited in SyncSpace’s own model. Common text and values are supported; complex layout, macros, charts, images, and animations may change. PDF export rebuilds pages from extracted text and does not preserve the original PDF layout.</div>
+      <div class="message" id="editor-message" role="status" aria-live="polite"></div>
+      <nav class="toolbar" aria-label="File editing and export actions">
+        <button class="button" id="undo-button" type="button" disabled>Undo</button>
+        <button class="button" id="redo-button" type="button" disabled>Redo</button>
+        <button class="button" id="delete-button" type="button" disabled>Delete selection</button>
+        <span class="spacer"></span>
+        <label for="export-format">Export as</label>
+        <select id="export-format" aria-label="Choose export format"><option value="source">Original format</option><option value="docx">Word (.docx)</option><option value="xlsx">Excel (.xlsx)</option><option value="pptx">PowerPoint (.pptx)</option><option value="pdf">PDF (.pdf)</option><option value="txt">Text (.txt)</option></select>
+        <button class="button" id="export-button" type="button" disabled>Download copy</button>
+        <button class="button primary" id="save-button" type="button" disabled>Save to Files</button>
+      </nav>
+      <section class="editor-wrap" aria-label="Editable file content">
+        <div class="editor-label"><span id="content-label">Imported content</span><span id="word-count">0 words</span></div>
+        <textarea id="content-editor" spellcheck="false" aria-label="Imported file content" placeholder="Imported content will appear here…" readonly></textarea>
+        <section class="preview" id="pdf-view" hidden><h2>Original PDF preview (read-only)</h2><iframe id="pdf-preview" title="Original PDF file"></iframe></section>
+      </section>
+      <p class="foot">Offline edits are stored in this browser’s encrypted local vault after you set a device passphrase. They synchronize to collaborators when a connection returns. While fully disconnected, nobody else can see those changes. Local offline permission snapshots can be revoked only after reconnection.</p>
+    </main>
+    <script type="module" src="/src/register-offline.js"></script>
+    <script type="module" src="/src/file-editor.js"></script>
+  </body>
+</html>

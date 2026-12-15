@@ -12,8 +12,8 @@ export default {
   build: {
     outDir: "../backend/public",
     emptyOutDir: true,
-    rollupOptions: {
-        input: { main: "index.html", studio: "studio.html", auth: "auth.html", workspace: "workspace.html", tools: "tools.html", sheets: "sheets.html", files: "files.html", document: "document.html", slides: "slides.html" }
+      rollupOptions: {
+        input: { main: "index.html", studio: "studio.html", auth: "auth.html", workspace: "workspace.html", tools: "tools.html", sheets: "sheets.html", files: "files.html", fileEditor: "file-editor.html", document: "document.html", slides: "slides.html" }
     }
   }
 };

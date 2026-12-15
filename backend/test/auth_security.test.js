@@ -364,6 +364,11 @@ test('secure auth, role enforcement, trusted actor attribution, file encryption,
   const editedVersion = await editedFile.json();
   const editedDownload = await fetch(`${app.baseUrl}/api/workspaces/${workspaceId}/files/${fileId}/versions/${editedVersion.version.version_id}`, { headers: { cookie: owner.cookie } });
   assert.equal(await editedDownload.text(), 'edited in text editor');
+  const staleEdit = await fetch(`${app.baseUrl}/api/workspaces/${workspaceId}/files/${fileId}`, {
+    method: 'PUT', headers: { cookie: editor.cookie, 'content-type': 'application/octet-stream', 'if-match': versionId }, body: Buffer.from('stale offline edit')
+  });
+  assert.equal(staleEdit.status, 409);
+  assert.equal((await staleEdit.json()).code, 'FILE_VERSION_CONFLICT');
   const viewerEdit = await fetch(`${app.baseUrl}/api/workspaces/${workspaceId}/files/${fileId}`, {
     method: 'PUT', headers: { cookie: viewer.cookie, 'content-type': 'application/octet-stream' }, body: Buffer.from('unauthorized edit')
   });
