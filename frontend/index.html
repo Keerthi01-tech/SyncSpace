@@ -4,40 +4,418 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fdfbf5" />
-    <title>COLLABSPACE · Private team workspace</title>
+    <meta name="description" content="SyncSpace is an invite-only team workspace with a whiteboard, spreadsheet, documents, presentations and an encrypted file vault. Edits feel instant, work offline and merge cleanly." />
+    <title>SyncSpace · One private workspace for your whole team</title>
     <style>
-      *{box-sizing:border-box}:root{--paper:#fdfbf5;--ink:#1b1b1f;--muted:#6b6b76;--purple:#7c5cff;--yellow:#ffd84d;--green:#15803d}
-      body{margin:0;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--paper);background-image:radial-gradient(#d9d4c5 1.1px,transparent 1.1px);background-size:24px 24px}
-      nav{display:flex;align-items:center;justify-content:space-between;padding:22px 6vw;gap:16px}.nav-actions{display:flex;gap:12px;align-items:center}.logo{font-weight:900;font-size:1.4rem;letter-spacing:-.04em}.logo i{display:inline-block;width:15px;height:15px;margin-right:8px;border-radius:4px;background:var(--purple);transform:rotate(12deg)}a{color:inherit}.btn{display:inline-block;padding:12px 20px;border:2px solid var(--ink);border-radius:11px;background:var(--ink);color:white;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--purple)}.btn.light{background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
-      .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;padding:48px 6vw 76px}.tag{display:inline-block;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}h1{margin:20px 0;font-size:clamp(2.7rem,6vw,5.2rem);line-height:.98;letter-spacing:-.075em}.highlight{background:linear-gradient(transparent 61%,var(--yellow) 61%)}.intro{max-width:57ch;color:var(--muted);font-size:1.08rem;line-height:1.65}.actions{display:flex;flex-wrap:wrap;gap:13px;margin:24px 0}.fine{color:var(--muted);font-size:.88rem;line-height:1.55}.board{position:relative;min-height:350px;padding:22px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:10px 10px 0 var(--ink);overflow:hidden}.toolbar{display:flex;gap:8px;margin-bottom:18px}.dot{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow)}.card{position:absolute;display:grid;place-items:center;padding:14px;border:3px solid var(--ink);border-radius:10px;background:#fff6bf;font-weight:800;text-align:center;box-shadow:5px 5px 0 var(--ink)}.c1{left:9%;top:24%;width:145px;height:100px;transform:rotate(-4deg)}.c2{right:9%;top:27%;width:155px;height:88px;background:#d9f7e4;transform:rotate(3deg)}.c3{left:33%;bottom:13%;width:190px;height:95px;background:#e7e0ff;transform:rotate(-2deg)}.connector{position:absolute;width:34%;height:3px;background:var(--ink);left:33%;top:49%;transform:rotate(12deg)}
-      section{padding:48px 6vw}.section-heading{max-width:760px;margin-bottom:26px}h2{margin:0 0 10px;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.05em}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.feature{padding:22px;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:5px 5px 0 var(--ink)}.feature h3{margin:8px 0}.feature p{margin:0;color:var(--muted);line-height:1.55}.icon{font-size:1.7rem}.notice{padding:18px 20px;border:2px solid var(--ink);border-radius:14px;background:#fff9df}.notice strong{display:block;margin-bottom:5px}.foot{padding:28px 6vw 42px;color:var(--muted);text-align:center}
-      @media(max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.board{min-height:310px}}@media(max-width:580px){.grid{grid-template-columns:1fr}nav{padding:18px 5vw}.hero,section{padding-left:5vw;padding-right:5vw}.board{min-height:300px}.c1{left:5%;width:120px}.c2{right:5%;width:130px}.c3{left:25%;width:165px}}
+      *, *::before, *::after { box-sizing: border-box; }
+      :root {
+        --paper: #fdfbf5; --ink: #1b1b1f; --muted: #55555f; --line: #d9d4c5;
+        --purple: #7c5cff; --yellow: #ffd84d; --green: #22c55e; --pink: #ff4d6d; --blue: #3b82f6;
+        --lav: #e9e3ff; --butter: #fff1bf; --mint: #dcf5e5; --sky: #e3efff; --rose: #ffe2eb;
+        --shadow: 5px 5px 0 var(--ink);
+      }
+      html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+      body { margin: 0; color: var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.5; background: var(--paper) radial-gradient(var(--line) 1.1px, transparent 1.1px) 0 0 / 24px 24px; }
+      a { color: inherit; }
+      a:focus-visible, summary:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
+      .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+      .eyebrow { display: inline-block; margin: 0 0 14px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+      h1, h2, h3 { margin: 0; letter-spacing: -.045em; line-height: 1.05; }
+      h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
+      h3 { font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.2; }
+      p { margin: 0; }
+      .lead { max-width: 62ch; margin-top: 14px; color: var(--muted); font-size: 1.06rem; }
+      .mark { background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 .08em; }
+
+      /* buttons */
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 20px; border: 3px solid var(--ink); border-radius: 12px; color: #fff; background: var(--ink); box-shadow: 4px 4px 0 var(--purple); font-weight: 800; font-size: .98rem; text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+      .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--purple); }
+      .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--purple); }
+      .btn.light { color: var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+      .btn.light:hover { box-shadow: 6px 6px 0 var(--ink); }
+      .btn.small { min-height: 40px; padding: 7px 15px; border-width: 2px; font-size: .92rem; box-shadow: 3px 3px 0 var(--purple); }
+      .btn.small.light { box-shadow: 3px 3px 0 var(--ink); }
+      .btn.yellow { color: var(--ink); background: var(--yellow); box-shadow: 4px 4px 0 var(--ink); }
+      .btn.yellow:hover { box-shadow: 6px 6px 0 var(--ink); }
+
+      /* nav */
+      .nav { position: sticky; top: 0; z-index: 20; border-bottom: 3px solid var(--ink); background: rgba(253, 251, 245, .96); backdrop-filter: blur(6px); }
+      .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 70px; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 900; letter-spacing: -.04em; text-decoration: none; }
+      .logo i { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 5px; background: var(--purple); box-shadow: 2px 2px 0 var(--ink); transform: rotate(12deg); }
+      .nav-links { display: flex; gap: 6px; }
+      .nav-links a { padding: 8px 12px; border-radius: 9px; font-size: .92rem; font-weight: 700; text-decoration: none; color: var(--muted); }
+      .nav-links a:hover { color: var(--ink); background: var(--butter); }
+      .nav-actions { display: flex; gap: 10px; }
+
+      /* hero */
+      .hero { padding: 64px 0 72px; }
+      .hero .wrap { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; align-items: center; }
+      h1 { font-size: clamp(2.7rem, 5.6vw, 4.9rem); line-height: .98; letter-spacing: -.06em; }
+      .hero .lead { font-size: 1.14rem; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+      .ticks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; font-weight: 700; }
+      .ticks li::before { content: "✓"; margin-right: 7px; color: var(--green); font-weight: 900; }
+
+      /* product mock */
+      .mock { position: relative; border: 3px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: 9px 9px 0 var(--ink); overflow: hidden; }
+      .mock-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 3px solid var(--ink); background: var(--butter); }
+      .mock-bar .d { width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+      .mock-bar .title { margin: 0 auto 0 8px; font-size: .8rem; font-weight: 800; }
+      .avatars { display: flex; }
+      .avatars b { width: 26px; height: 26px; display: grid; place-items: center; margin-left: -6px; border: 2px solid var(--ink); border-radius: 50%; font-size: .68rem; font-weight: 900; }
+      .mock-tabs { display: flex; gap: 6px; padding: 9px 14px; border-bottom: 2px solid var(--ink); background: #fff; }
+      .mock-tabs span { padding: 3px 10px; border: 2px solid transparent; border-radius: 8px; font-size: .75rem; font-weight: 800; color: var(--muted); }
+      .mock-tabs span.on { border-color: var(--ink); background: var(--yellow); color: var(--ink); }
+      .mock-body { position: relative; height: 330px; background: var(--paper) radial-gradient(var(--line) 1.1px, transparent 1.1px) 0 0 / 20px 20px; }
+      .note { position: absolute; width: 36%; min-width: 118px; padding: 12px 13px; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 5px 5px 0 var(--ink); font-size: .86rem; font-weight: 800; line-height: 1.25; }
+      .note small { display: block; margin-top: 6px; color: #444; font-size: .68rem; font-weight: 700; }
+      .n1 { left: 5%; top: 9%; background: var(--butter); transform: rotate(-3deg); }
+      .n2 { right: 5%; top: 7%; background: var(--mint); transform: rotate(2.5deg); }
+      .n3 { left: 5%; bottom: 17%; width: 33%; background: var(--lav); transform: rotate(-1.5deg); }
+      .wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .cursor { position: absolute; display: flex; align-items: flex-start; gap: 2px; font-size: .68rem; font-weight: 800; }
+      .cursor::before { content: ""; width: 0; height: 0; margin-top: 1px; border-left: 9px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transform: rotate(-30deg); }
+      .cursor span { margin: 10px 0 0 2px; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); }
+      .c1 { left: 24%; top: 47%; color: var(--purple); } .c1 span { background: #cfc2ff; }
+      .c2 { right: 30%; top: 40%; color: var(--green); } .c2 span { background: #a7f0c0; }
+      .sheet { position: absolute; right: 4%; bottom: 6%; width: 41%; min-width: 150px; border: 3px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; font-size: .7rem; }
+      .sheet div { display: grid; grid-template-columns: 24px 1fr 1fr; }
+      .sheet div > * { padding: 4px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .sheet .h > * { background: var(--soft, #f5f2e9); font-weight: 900; text-align: center; }
+      .sheet .hit { background: #e9e3ff; box-shadow: inset 0 0 0 2px var(--purple); font-weight: 800; }
+      .sheet .who { padding: 5px 8px; border: 0; background: var(--ink); color: #fff; font-weight: 700; display: block; }
+      .pill-live { position: absolute; left: 14px; bottom: 12px; padding: 4px 11px; border: 2px solid var(--ink); border-radius: 999px; background: var(--mint); font-size: .72rem; font-weight: 900; }
+
+      /* stat strip */
+      .strip { border-block: 3px solid var(--ink); background: var(--yellow); }
+      .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .strip .item { padding: 18px 20px; border-left: 3px solid var(--ink); }
+      .strip .item:first-child { border-left: 0; }
+      .strip strong { display: block; font-size: 1.15rem; letter-spacing: -.03em; }
+      .strip span { font-size: .86rem; font-weight: 600; }
+
+      section.block { padding: 84px 0; }
+      .head { max-width: 760px; margin-bottom: 38px; }
+
+      /* problem */
+      .pain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+      .pain article { position: relative; padding: 24px 22px 26px; border: 3px solid var(--ink); border-radius: 6px; box-shadow: var(--shadow); }
+      .pain article:nth-child(1) { background: var(--butter); transform: rotate(-1.2deg); }
+      .pain article:nth-child(2) { background: var(--rose); transform: rotate(.9deg); }
+      .pain article:nth-child(3) { background: var(--sky); transform: rotate(-.6deg); }
+      .pain .num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; font-weight: 900; }
+      .pain p { margin-top: 10px; color: #33333b; }
+      .pain .fix { margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); font-weight: 700; color: var(--ink); }
+      .pain .fix b { color: #4b2fd0; }
+
+      /* how */
+      .how { background: #fff; border-block: 3px solid var(--ink); }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+      .step { position: relative; padding: 22px 18px 20px; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+      .step::before { counter-increment: s; content: counter(s); position: absolute; top: -18px; left: 16px; width: 36px; height: 36px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 10px; background: var(--purple); color: #fff; font-weight: 900; transform: rotate(-6deg); }
+      .step h3 { margin-top: 10px; }
+      .step p { margin-top: 8px; color: var(--muted); font-size: .94rem; }
+      .step .chip { display: inline-block; margin-top: 12px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: .72rem; font-weight: 800; }
+
+      /* tools */
+      .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .tool { display: flex; flex-direction: column; padding: 22px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+      .tool:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--purple); }
+      .tool .ico { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 14px; border: 3px solid var(--ink); border-radius: 12px; font-size: 1.3rem; font-weight: 900; }
+      .tool:nth-child(1) .ico { background: var(--lav); } .tool:nth-child(2) .ico { background: var(--butter); } .tool:nth-child(3) .ico { background: var(--mint); }
+      .tool:nth-child(4) .ico { background: var(--sky); } .tool:nth-child(5) .ico { background: var(--rose); } .tool:nth-child(6) .ico { background: #f0eadb; }
+      .tool p { margin-top: 8px; color: var(--muted); font-size: .94rem; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+      .tags li { padding: 3px 9px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font-size: .72rem; font-weight: 800; }
+
+      /* offline */
+      .offline { background: var(--lav); border-block: 3px solid var(--ink); }
+      .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+      .tl { position: relative; padding: 18px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+      .tl:not(:last-child)::after { content: "→"; position: absolute; right: -17px; top: 50%; z-index: 2; width: 26px; height: 26px; display: grid; place-items: center; margin-top: -13px; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); font-weight: 900; font-size: .85rem; }
+      .tl .state { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; font-size: .72rem; font-weight: 900; }
+      .on { background: var(--mint); } .off { background: #ffd9dc; } .sync { background: var(--butter); }
+      .tl p { margin-top: 6px; color: var(--muted); font-size: .92rem; }
+      .quote { margin-top: 26px; padding: 18px 20px; border: 3px dashed var(--ink); border-radius: 14px; background: #fff; font-weight: 700; }
+      .quote span { color: var(--muted); font-weight: 600; }
+
+      /* roles */
+      .two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: start; }
+      table.roles { width: 100%; border-collapse: separate; border-spacing: 0; border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+      .roles th, .roles td { padding: 11px 12px; border-bottom: 2px solid var(--ink); text-align: center; font-size: .9rem; }
+      .roles tr:last-child td { border-bottom: 0; }
+      .roles thead th { background: var(--yellow); font-weight: 900; }
+      .roles th:first-child, .roles td:first-child { text-align: left; font-weight: 700; }
+      .roles td { border-left: 2px solid var(--ink); font-weight: 900; }
+      .roles td:first-child { border-left: 0; }
+      .roles .y { color: #15803d; } .roles .n { color: #b3b3bb; }
+      .feed { display: grid; gap: 10px; margin-top: 22px; }
+      .row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-size: .92rem; font-weight: 700; }
+      .row .av { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; font-size: .72rem; font-weight: 900; }
+      .row time { margin-left: auto; color: var(--muted); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+      .feed-title { margin-top: 26px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+      /* faq */
+      .faq { display: grid; gap: 14px; max-width: 860px; }
+      details { border: 3px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+      summary { padding: 15px 18px; font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.3rem; line-height: 1; }
+      details[open] summary::after { content: "–"; }
+      details[open] summary { border-bottom: 2px dashed var(--ink); }
+      details p { padding: 14px 18px 17px; color: var(--muted); }
+
+      /* cta + footer */
+      .cta { padding: 78px 0; }
+      .cta-card { padding: clamp(28px, 5vw, 52px); border: 3px solid var(--ink); border-radius: 22px; background: var(--butter); box-shadow: 9px 9px 0 var(--ink); text-align: center; }
+      .cta-card p { margin: 14px auto 0; max-width: 54ch; color: #3b3b44; }
+      .cta-card .cta-row { justify-content: center; }
+      footer { border-top: 3px solid var(--ink); background: #fff; }
+      footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 24px 0; color: var(--muted); font-size: .9rem; }
+      footer nav { display: flex; gap: 18px; font-weight: 700; }
+      footer a { text-decoration: none; } footer a:hover { text-decoration: underline; }
+
+      @media (max-width: 1020px) {
+        .hero .wrap, .two { grid-template-columns: 1fr; }
+        .steps, .timeline { grid-template-columns: repeat(2, 1fr); }
+        .tl:not(:last-child)::after { display: none; }
+        .tools { grid-template-columns: repeat(2, 1fr); }
+        .nav-links { display: none; }
+      }
+      @media (max-width: 720px) {
+        .wrap { width: calc(100% - 32px); }
+        .hero { padding: 36px 0 52px; }
+        section.block { padding: 58px 0; }
+        .pain, .tools, .steps, .timeline { grid-template-columns: 1fr; }
+        .strip .wrap { grid-template-columns: 1fr 1fr; }
+        .strip .item:nth-child(3) { border-left: 0; }
+        .strip .item:nth-child(n+3) { border-top: 3px solid var(--ink); }
+        .mock-body { height: 300px; }
+        .nav .wrap { min-height: 62px; }
+        .nav-actions { gap: 8px; }
+        .btn.small { padding: 6px 12px; font-size: .88rem; }
+        .logo { font-size: 1.15rem; }
+        .mock-tabs span:nth-child(n+4) { display: none; }
+        .pain article { transform: none !important; }
+        .step { margin-top: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
   </head>
   <body>
-    <nav><div class="logo"><i></i>COLLABSPACE</div><div class="nav-actions"><a class="btn light" href="/auth.html?mode=login">Log in</a><a class="btn" href="/auth.html?mode=register">Sign up</a></div></nav>
-    <main>
-      <div class="hero">
-        <div><span class="tag">Private team workspace · Prototype</span><h1>Plan together.<br /><span class="highlight">Keep work traceable.</span></h1>
-          <p class="intro">A shared whiteboard, lightweight collaborative sheets, and a versioned file vault in one invite-only workspace. Local edits appear immediately; teammates see them as the network delivers updates.</p>
-          <div class="actions"><a class="btn" href="/auth.html?mode=register">Create account</a><a class="btn light" href="/auth.html?mode=login">Log in</a></div>
-          <p class="fine">First account creates the initial Owner account. After that, new accounts join through a single-use invitation. A room ID alone does not grant access.</p>
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="SyncSpace home"><i aria-hidden="true"></i>SyncSpace</a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#why">Why</a><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#offline">Offline</a><a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn small light" href="/auth.html?mode=login">Log in</a>
+          <a class="btn small" href="/auth.html?mode=register">Sign up</a>
         </div>
-        <div class="board" aria-hidden="true"><div class="toolbar"><i class="dot"></i><i class="dot" style="background:#7c5cff"></i><i class="dot" style="background:#22c55e"></i></div><div class="connector"></div><div class="card c1">Project goals<br />and ideas</div><div class="card c2">Owners set<br />workspace access</div><div class="card c3">A shared plan,<br />saved as a team</div></div>
       </div>
-      <section><div class="section-heading"><h2>One workspace, three ways to work</h2><p class="muted">Designed for planning and team coordination. This prototype is not a drop-in replacement for Excel, Google Sheets, or a regulated document-management platform.</p></div>
-        <div class="grid">
-          <article class="feature"><div class="icon">▧</div><h3>Whiteboard</h3><p>Shared sticky notes, shapes, connectors, freehand strokes, delete, per-user undo/redo, offline browser storage, and live sync through Yjs.</p></article>
-          <article class="feature"><div class="icon">▦</div><h3>Team Sheets</h3><p>A collaborative grid with basic SUM, AVERAGE, COUNT, MIN, and MAX range formulas, local persistence, and concurrent cell updates.</p></article>
-          <article class="feature"><div class="icon">▤</div><h3>Files Vault</h3><p>Private membership-checked uploads, per-file versions, integrity checks, and AES-GCM encryption at rest on the server. 10 MB per file.</p></article>
-          <article class="feature"><div class="icon">◷</div><h3>Activity & history</h3><p>Server-attributed collaboration update batches, file and membership events, workspace history, and a lightweight activity dashboard.</p></article>
-          <article class="feature"><div class="icon">♙</div><h3>Access roles</h3><p>Owner, Editor, and read-only Viewer roles. Workspace membership is checked for APIs and collaboration sockets; invites expire and are single-use.</p></article>
-          <article class="feature"><div class="icon">⌁</div><h3>Local-first feel</h3><p>Your browser applies edits locally and stores them in IndexedDB. Network latency still affects when remote teammates see changes.</p></article>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Invite-only team workspace · Prototype</p>
+            <h1>One <span class="mark">private</span> workspace for your whole team.</h1>
+            <p class="lead">Brainstorm on a whiteboard, calculate in a spreadsheet, write documents, build slides and store files &mdash; all in one app. Every edit shows up instantly on your own screen, keeps working when the internet drops, and merges cleanly when you reconnect.</p>
+            <div class="cta-row">
+              <a class="btn" href="/auth.html?mode=register">Create your workspace</a>
+              <a class="btn light" href="#how">See how it works</a>
+            </div>
+            <ul class="ticks">
+              <li>Invite-only access</li>
+              <li>Works offline</li>
+              <li>Every edit has a name</li>
+            </ul>
+          </div>
+
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar">
+              <i class="d"></i><i class="d"></i><i class="d"></i>
+              <span class="title">Product launch · SyncSpace</span>
+              <span class="avatars"><b style="background:#cfc2ff">K</b><b style="background:#a7f0c0">R</b><b style="background:#ffd9a0">A</b></span>
+            </div>
+            <div class="mock-tabs"><span class="on">Whiteboard</span><span>Sheet</span><span>Document</span><span>Slides</span><span>Files</span></div>
+            <div class="mock-body">
+              <svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M33 26 C 46 26, 52 24, 68 22" fill="none" stroke="#1b1b1f" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M14 40 C 10 50, 14 56, 18 62" fill="none" stroke="#1b1b1f" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
+              <div class="note n1">Pick launch date<small>Edited by Keerthi · 2 min ago</small></div>
+              <div class="note n2">Budget sign-off<small>Edited by Ravi · just now</small></div>
+              <div class="note n3">Design review</div>
+              <div class="cursor c1"><span>Keerthi</span></div>
+              <div class="cursor c2"><span>Ravi</span></div>
+              <div class="sheet">
+                <div class="h"><span></span><span>A</span><span>B</span></div>
+                <div><span>1</span><span>Design</span><span>1,200</span></div>
+                <div><span>2</span><span>Dev</span><span class="hit">3,400</span></div>
+                <div><span>3</span><span>Total</span><span>4,600</span></div>
+                <span class="who">B2 edited by Ravi</span>
+              </div>
+              <span class="pill-live">● 3 people online</span>
+            </div>
+          </div>
         </div>
       </section>
-      <section><div class="notice"><strong>Security scope — read before using.</strong><span class="muted">This is a security-oriented local prototype, not enterprise-certified. File encryption is at rest, not end-to-end; the server can decrypt files. Authentication, authorization, rate limits, and audit history are basic MVP implementations. Use synthetic data only until deployment, key management, backups, logging, and security testing are independently reviewed.</span></div></section>
+
+      <div class="strip">
+        <div class="wrap">
+          <div class="item"><strong>5 tools, 1 workspace</strong><span>Whiteboard, sheet, doc, slides, files</span></div>
+          <div class="item"><strong>3 access roles</strong><span>Owner, Editor and Viewer</span></div>
+          <div class="item"><strong>Edits on your screen first</strong><span>Then shared with teammates</span></div>
+          <div class="item"><strong>Activity you can trace</strong><span>Who did what, and when</span></div>
+        </div>
+      </div>
+
+      <section class="block" id="why">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">The problem</p>
+            <h2>Team tools break down in three familiar ways.</h2>
+            <p class="lead">Small teams often keep project plans, budgets and files that they would rather not scatter across public tools. SyncSpace was built around three things that usually go wrong.</p>
+          </div>
+          <div class="pain">
+            <article>
+              <span class="num">1</span>
+              <h3>Busy boards get slow</h3>
+              <p>Once a board fills up and several people edit at once, many apps start to lag and typing feels sticky.</p>
+              <p class="fix"><b>Our approach:</b> your edit is applied on your own screen first and shared in the background, so it feels immediate.</p>
+            </article>
+            <article>
+              <span class="num">2</span>
+              <h3>Offline work gets lost</h3>
+              <p>Someone loses Wi-Fi, keeps working, reconnects &mdash; and either their changes or a teammate&rsquo;s vanish.</p>
+              <p class="fix"><b>Our approach:</b> both sides keep a full copy and the changes are merged, so nobody&rsquo;s work is overwritten.</p>
+            </article>
+            <article>
+              <span class="num">3</span>
+              <h3>No one knows who changed what</h3>
+              <p>Open links let anyone in, and edits are anonymous. When something breaks, nobody can say who touched it.</p>
+              <p class="fix"><b>Our approach:</b> accounts, invite-only access, roles, and an activity log that names the person.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block how" id="how">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">How it works</p>
+            <h2>From sign-up to teamwork in four steps.</h2>
+            <p class="lead">No setup on your side &mdash; everything runs in the browser.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><h3>Create your account</h3><p>The very first account becomes the Owner. After that, people can only join through an invitation.</p><span class="chip">Password-protected</span></div>
+            <div class="step"><h3>Create a workspace</h3><p>A workspace is the private home for one team or project. It holds all your boards, sheets, documents and files.</p><span class="chip">One per team</span></div>
+            <div class="step"><h3>Invite your team</h3><p>Generate a link, pick Editor or Viewer, choose when it expires. Each link works once and can be revoked.</p><span class="chip">Single-use links</span></div>
+            <div class="step"><h3>Work together</h3><p>Open any tool from the workspace. Everyone sees the same content, with names and colours showing who is where.</p><span class="chip">Live collaboration</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="tools">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">What&rsquo;s inside</p>
+            <h2>Everything a small team needs, in one place.</h2>
+            <p class="lead">Each tool is shared live, works offline, and keeps an undo history that only reverses <em>your</em> changes.</p>
+          </div>
+          <div class="tools">
+            <article class="tool"><div class="ico" aria-hidden="true">◇</div><h3>Whiteboard</h3><p>Plan visually with sticky notes, shapes, text, connectors and freehand drawing. See teammates&rsquo; cursors move in real time.</p><ul class="tags"><li>Notes &amp; shapes</li><li>Connectors</li><li>Pen</li><li>PNG / PDF</li></ul></article>
+            <article class="tool"><div class="ico" aria-hidden="true">▦</div><h3>Spreadsheet</h3><p>A shared grid for budgets and trackers. Type a formula, see results, and check who last edited a cell.</p><ul class="tags"><li>SUM · AVERAGE · MIN · MAX</li><li>CSV import</li><li>CSV / XLSX / PDF</li></ul></article>
+            <article class="tool"><div class="ico" aria-hidden="true">¶</div><h3>Document</h3><p>Write meeting notes and specs together with headings, lists, images and formatting, then download a PDF.</p><ul class="tags"><li>Rich text</li><li>Images</li><li>Word count</li><li>PDF</li></ul></article>
+            <article class="tool"><div class="ico" aria-hidden="true">▤</div><h3>Presentation</h3><p>Build slides together with starter layouts and themes. Duplicate, reorder and export when you&rsquo;re ready to present.</p><ul class="tags"><li>Themes</li><li>Duplicate slides</li><li>PDF export</li></ul></article>
+            <article class="tool"><div class="ico" aria-hidden="true">▧</div><h3>Files vault</h3><p>Upload files up to 10&nbsp;MB. Each file keeps its versions, so you can download or restore an earlier one. Stored encrypted.</p><ul class="tags"><li>Version history</li><li>AES-256-GCM at rest</li><li>Integrity check</li></ul></article>
+            <article class="tool"><div class="ico" aria-hidden="true">◷</div><h3>Activity &amp; members</h3><p>A dashboard shows who is online, edits per day and the full activity log. Owners manage roles and invitations here.</p><ul class="tags"><li>Audit log</li><li>PDF export</li><li>Roles</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block offline" id="offline">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Offline-first</p>
+            <h2>What happens when the internet drops?</h2>
+            <p class="lead">Nothing is lost. Your browser keeps a full copy, and when you reconnect SyncSpace merges everyone&rsquo;s changes.</p>
+          </div>
+          <div class="timeline">
+            <div class="tl"><span class="state on">● Online</span><h3>Both editing</h3><p>Keerthi and Ravi are working on the same sticky note.</p></div>
+            <div class="tl"><span class="state off">● Offline</span><h3>Ravi loses Wi-Fi</h3><p>He keeps typing. Every change is saved safely in his browser.</p></div>
+            <div class="tl"><span class="state off">● Meanwhile</span><h3>Keerthi keeps going</h3><p>She edits the same note. Neither of them is blocked or warned.</p></div>
+            <div class="tl"><span class="state sync">↻ Reconnected</span><h3>Changes merge</h3><p>Both edits are combined &mdash; nothing is overwritten. Undo only reverses your own last change.</p></div>
+          </div>
+          <p class="quote">Under the hood: <span>shared data is stored as a CRDT (using Yjs), a structure designed so that edits made in any order always combine into the same result.</span></p>
+        </div>
+      </section>
+
+      <section class="block" id="roles">
+        <div class="wrap two">
+          <div>
+            <div class="head" style="margin-bottom:26px">
+              <p class="eyebrow">Roles &amp; accountability</p>
+              <h2>The right access for each person.</h2>
+              <p class="lead">Roles are checked on the server for every request, not just hidden in the interface.</p>
+            </div>
+            <table class="roles">
+              <thead><tr><th scope="col">Can they&hellip;</th><th scope="col">Owner</th><th scope="col">Editor</th><th scope="col">Viewer</th></tr></thead>
+              <tbody>
+                <tr><td>View and download</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+                <tr><td>Edit boards, sheets, docs and slides</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td></tr>
+                <tr><td>Upload and restore files</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td></tr>
+                <tr><td>Invite and remove people</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr>
+                <tr><td>Change roles</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="feed-title" style="margin-top:0">Example of the activity log</p>
+            <div class="feed" aria-label="Example activity log">
+              <div class="row"><span class="av" style="background:#cfc2ff">K</span>Keerthi created the workspace<time>9:02</time></div>
+              <div class="row"><span class="av" style="background:#a7f0c0">R</span>Ravi accepted an invitation<time>9:10</time></div>
+              <div class="row"><span class="av" style="background:#a7f0c0">R</span>Ravi edited spreadsheet cells<time>11:40</time></div>
+              <div class="row"><span class="av" style="background:#cfc2ff">K</span>Keerthi downloaded a file<time>11:42</time></div>
+              <div class="row"><span class="av" style="background:#ffd9a0">A</span>Asha uploaded a new file version<time>14:05</time></div>
+            </div>
+            <p class="lead" style="font-size:.95rem">Every entry names a real account, and the log can be exported as a PDF.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="head"><p class="eyebrow">Good to know</p><h2>Quick answers.</h2></div>
+          <div class="faq">
+            <details><summary>Who can join my workspace?</summary><p>Only people you invite. The first account becomes the Owner, and every later account needs a single-use invitation from an Owner.</p></details>
+            <details><summary>Does it really work offline?</summary><p>Yes. Your browser stores a copy, so you can keep editing without a connection. When you reconnect, changes are merged. Teammates only see your offline work after you reconnect.</p></details>
+            <details><summary>Can I take my work out?</summary><p>Yes: spreadsheets export to CSV, XLSX or PDF; documents, presentations and whiteboards to PDF; the activity log to PDF. Files download as uploaded.</p></details>
+            <details><summary>Is it ready for confidential company data?</summary><p>Not yet. It is a prototype. Use sample data until the deployment, encryption keys and backups have been independently reviewed.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="wrap">
+          <div class="cta-card">
+            <h2>Create your first workspace in a minute.</h2>
+            <p>Sign up, name your workspace, and invite your team. Everything runs in your browser.</p>
+            <div class="cta-row">
+              <a class="btn" href="/auth.html?mode=register">Sign up</a>
+              <a class="btn light" href="/auth.html?mode=login">Log in</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer class="foot">COLLABSPACE · Collaborative workspaces for teams · Local prototype</footer>
-    <script type="module" src="/src/register-offline.js"></script>
+
+    <footer>
+      <div class="wrap">
+        <span>SyncSpace · Collaborative workspaces for teams · Prototype</span>
+        <nav aria-label="Footer"><a href="/auth.html?mode=login">Log in</a><a href="/auth.html?mode=register">Sign up</a><a href="https://github.com/Keerthi01-tech/SyncSpace" rel="noopener">GitHub</a></nav>
+      </div>
+    </footer>
   </body>
 </html>

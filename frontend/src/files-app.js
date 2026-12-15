@@ -1,4 +1,4 @@
-import { openOfflineVault } from "./offline-vault.js";
+import { openDeviceVault } from "./device-vault.js";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const query = new URLSearchParams(window.location.search);
@@ -264,12 +264,10 @@ function renderFiles() {
     const actions = document.createElement("td");
     const actionGroup = document.createElement("div");
     actionGroup.className = "row-actions";
-    actionGroup.append(actionButton("View", "file-action-btn", () => previewFile(file), "Open a safe read-only preview when this file type is supported"));
-    actionGroup.append(actionButton("Cache offline", "file-action-btn", () => cacheFileOffline(file), "Store an encrypted local copy for offline editing"));
+    actionGroup.append(actionButton("View", "file-action-btn", () => previewFile(file), "Look at this file (read-only)"));
     if (state.role !== "viewer") {
-      actionGroup.append(actionButton("Edit", "file-action-btn", () => editFile(file), "Open the collaborative format-aware editor"));
+      actionGroup.append(actionButton("Edit", "file-action-btn", () => editFile(file), "Edit this file live with your team, then export it"));
     }
-    actionGroup.append(actionButton("Download", "", () => downloadVersion(file, file.current_version_id), "Download the latest version"));
     if (state.role !== "viewer") {
       actionGroup.append(actionButton("Delete", "danger-btn", () => deleteFile(file), "Delete this file"));
     }
@@ -334,6 +332,7 @@ function previewKind(file) {
   if (mime === "application/pdf" || extension === "pdf") return "pdf";
   if (["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp"].includes(mime)) return "image";
   if (["txt", "md", "csv", "log", "json"].includes(extension)) return "text";
+  if (["docx", "xlsx", "pptx"].includes(extension)) return "office";
   return "unsupported";
 }
 
@@ -382,10 +381,17 @@ async function previewFile(file) {
       pre.className = "preview-text";
       pre.textContent = await blob.text();
       elements.previewBody.append(pre);
+    } else if (kind === "office") {
+      const { importFileBytes } = await import("./file-format-bridge.js");
+      const result = await importFileBytes(file.filename, new Uint8Array(await blob.arrayBuffer()));
+      const pre = document.createElement("pre");
+      pre.className = "preview-text";
+      pre.textContent = result.text || "(This file has no readable text.)";
+      elements.previewBody.append(pre);
     } else {
       const message = document.createElement("p");
       message.className = "preview-message";
-      message.textContent = "A safe in-browser preview is not available for this format yet. Use Download to open it with an application on your device.";
+      message.textContent = "This file type cannot be shown here. Use Edit to open it in the editor.";
       elements.previewBody.append(message);
     }
   } catch (error) {
@@ -583,12 +589,7 @@ function setLoadingError(message) {
 
 async function unlockOfflineVault(required = false) {
   if (offlineVault) return true;
-  const passphrase = window.prompt("Set or enter your local Offline Vault passphrase (12 or more characters). It stays in this browser and is not sent to SyncSpace.");
-  if (!passphrase) {
-    if (required) throw new Error("A local vault passphrase is required to view cached files while offline.");
-    return false;
-  }
-  offlineVault = await openOfflineVault({ workspaceId, userId: "local-device", passphrase });
+  offlineVault = await openDeviceVault({ workspaceId });
   return true;
 }
 

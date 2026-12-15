@@ -38,7 +38,7 @@ test("XLSX import reads first-sheet common values, formulas, inline strings, and
   const imported = await importFileBytes("numbers.xlsx", bytes);
   assert.equal(imported.kind, "spreadsheet");
   assert.equal(imported.title, "numbers");
-  assert.equal(imported.text, "Food & travel\t12.5\nmemo\t=SUM(B1:B1) [value: 12.5]");
+  assert.equal(imported.text, "Food & travel\t12.5\nmemo\t=SUM(B1:B1)");
   assert.ok(imported.warnings.some((warning) => /first worksheet/i.test(warning)));
 });
 

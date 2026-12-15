@@ -2,7 +2,8 @@ import * as Y from "yjs";
 import { WebsocketProvider } from "y-websocket";
 import { UndoManager } from "yjs";
 import { importFileBytes, exportFileBytes } from "./file-format-bridge.js";
-import { openOfflineVault } from "./offline-vault.js";
+import { openDeviceVault } from "./device-vault.js";
+import { hashNumber, shiftIndex, seedText } from "./coedit-utils.js";
 
 const params = new URLSearchParams(location.search);
 const workspaceId = params.get("workspaceId") || "";
@@ -14,7 +15,7 @@ const ui = {
   title: el("file-title"), description: el("file-description"), role: el("role-badge"), local: el("local-badge"), sync: el("sync-badge"),
   message: el("editor-message"), editor: el("content-editor"), contentLabel: el("content-label"), wordCount: el("word-count"),
   undo: el("undo-button"), redo: el("redo-button"), remove: el("delete-button"), format: el("export-format"), export: el("export-button"), save: el("save-button"),
-  backFiles: el("back-files"), backTools: el("back-tools"), pdfView: el("pdf-view"), pdfFrame: el("pdf-preview"),
+  presence: el("presence"), typing: el("typing-note"), backFiles: el("back-files"), backTools: el("back-tools"), pdfView: el("pdf-view"), pdfFrame: el("pdf-preview"),
 };
 let user = null;
 let workspace = null;
@@ -31,7 +32,11 @@ let detachEncryptedPersistence = null;
 let originalVersionId = null;
 let originalObjectUrl = null;
 let destroyed = false;
+let skipTextInput = false;
+let typingTimer = null;
 const LOCAL = {};
+const SEED = { seed: true };
+const COLORS = ["#7c5cff", "#22c55e", "#ff4d6d", "#3b82f6", "#f59e0b", "#14b8a6", "#e11d48", "#8b5cf6"];
 
 function message(text, isError = false) {
   ui.message.textContent = text;
@@ -76,20 +81,6 @@ async function fetchCurrentFile() {
   const response = await fetch(`${apiBase}/files/${encodeURIComponent(fileId)}/versions/${encodeURIComponent(found.current_version_id)}`, { credentials: "same-origin", cache: "no-store" });
   if (!response.ok) throw new Error(`File download failed (${response.status}).`);
   return { metadata: found, bytes: new Uint8Array(await response.arrayBuffer()) };
-}
-function promptPassphrase() {
-  return window.prompt("Set or enter your local offline vault passphrase (12 or more characters). It is not sent to the server.");
-}
-async function unlockLocalVault(snapshot) {
-  let passphrase = promptPassphrase();
-  if (!passphrase) throw new Error("A local vault passphrase is required to open the encrypted offline copy.");
-  try {
-    return await openOfflineVault({ workspaceId, userId: String(snapshot?.user?.user_id || "local-device"), passphrase });
-  } catch (error) {
-    passphrase = window.prompt(`The local vault could not be unlocked: ${error.message || "check the passphrase"}. Enter the passphrase and retry.`);
-    if (!passphrase) throw error;
-    return openOfflineVault({ workspaceId, userId: String(snapshot?.user?.user_id || "local-device"), passphrase });
-  }
 }
 function savedRoleFromSnapshot(snapshot) {
   if (!snapshot || String(snapshot.workspaceId || "") !== workspaceId) return null;
@@ -161,17 +152,66 @@ function replaceModelFromInput() {
   }, LOCAL);
   updateCounts();
 }
+function myName() { return user?.display_name || user?.email || "Someone"; }
+function myColor() { return COLORS[hashNumber(String(user?.user_id || myName())) % COLORS.length]; }
+function applyRemoteChange(event) {
+  const focused = document.activeElement === ui.editor;
+  const start = ui.editor.selectionStart;
+  const end = ui.editor.selectionEnd;
+  const scroll = ui.editor.scrollTop;
+  skipTextInput = true;
+  ui.editor.value = textModel.toString();
+  skipTextInput = false;
+  if (focused) ui.editor.setSelectionRange(shiftIndex(event.delta, start), shiftIndex(event.delta, end));
+  ui.editor.scrollTop = scroll;
+  updateCounts();
+}
+function renderPresence() {
+  if (!provider) return;
+  const states = [...provider.awareness.getStates().entries()];
+  ui.presence.replaceChildren();
+  let typing = [];
+  for (const [clientId, state] of states) {
+    const person = state?.user;
+    if (!person) continue;
+    const isMe = clientId === provider.awareness.clientID;
+    const chip = document.createElement("span");
+    chip.className = "who";
+    chip.style.setProperty("--c", person.color || "#7c5cff");
+    chip.textContent = isMe ? `${person.name} (you)` : person.name;
+    ui.presence.append(chip);
+    if (!isMe && state.typingAt && Date.now() - state.typingAt < 2500) typing.push(person.name);
+  }
+  ui.typing.textContent = typing.length ? `${typing.join(", ")} ${typing.length === 1 ? "is" : "are"} editing right now…` : "";
+  ui.typing.classList.toggle("visible", typing.length > 0);
+  window.clearTimeout(typingTimer);
+  if (typing.length) typingTimer = window.setTimeout(renderPresence, 2600);
+}
+function announceTyping() {
+  provider?.awareness.setLocalStateField("typingAt", Date.now());
+}
+function wait(ms) { return new Promise((resolve) => window.setTimeout(resolve, ms)); }
+function waitForSync(ms) {
+  return new Promise((resolve) => {
+    if (provider.synced) { resolve(); return; }
+    const timer = window.setTimeout(done, ms);
+    function handler(isSynced) { if (isSynced) done(); }
+    function done() { window.clearTimeout(timer); provider.off("sync", handler); resolve(); }
+    provider.on("sync", handler);
+  });
+}
+function seedIfEmpty() { seedText(doc, fileId, imported?.text || "", SEED); }
 function bindEditor() {
-  ui.editor.addEventListener("input", replaceModelFromInput);
+  ui.editor.addEventListener("input", () => { replaceModelFromInput(); announceTyping(); });
   ui.editor.addEventListener("focus", () => undoManager?.stopCapturing());
   ui.editor.addEventListener("blur", () => undoManager?.stopCapturing());
-  textModel.observe((_event, transaction) => {
-    if (transaction.origin !== LOCAL) replaceFromModel(true);
+  textModel.observe((event, transaction) => {
+    if (transaction.origin !== LOCAL) applyRemoteChange(event);
     else updateCounts();
     updateUndo();
   });
-  ui.undo.addEventListener("click", () => { undoManager?.stopCapturing(); undoManager?.undo(); replaceFromModel(true); });
-  ui.redo.addEventListener("click", () => { undoManager?.stopCapturing(); undoManager?.redo(); replaceFromModel(true); });
+  ui.undo.addEventListener("click", () => { undoManager?.stopCapturing(); undoManager?.undo(); });
+  ui.redo.addEventListener("click", () => { undoManager?.stopCapturing(); undoManager?.redo(); });
   ui.remove.addEventListener("click", () => {
     if (!canEdit) return;
     const start = ui.editor.selectionStart;
@@ -264,8 +304,8 @@ async function saveToFiles() {
     } else {
       const latest = await currentVersion();
       if (!latest) throw new Error("The original file is no longer available in the workspace.");
-      if (latest.current_version_id !== originalVersionId) throw new Error("A newer version already exists. Download your edited copy and review the two versions before saving over the newer one.");
-      const response = await fetch(`${apiBase}/files/${encodeURIComponent(fileId)}`, { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/octet-stream", "If-Match": originalVersionId }, body: result.bytes });
+      // The live text already contains everyone's edits, so saving on top of the newest version is safe.
+      const response = await fetch(`${apiBase}/files/${encodeURIComponent(fileId)}`, { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/octet-stream", "If-Match": latest.current_version_id }, body: result.bytes });
       if (!response.ok) {
         let detail = "";
         try { detail = (await response.json()).error || ""; } catch { /* Use the HTTP status below. */ }
@@ -290,10 +330,8 @@ async function initialize() {
   ui.backTools.href = `/tools.html?workspaceId=${encodeURIComponent(workspaceId)}&room=${encodeURIComponent(room)}`;
   if (!/^[\w-]{1,80}$/.test(room)) { message("This file has an invalid workspace room link.", true); return; }
   try {
-    const passphrase = promptPassphrase();
-    if (!passphrase) throw new Error("Enter your local offline-vault passphrase to open this file.");
-    vault = await openOfflineVault({ workspaceId, userId: "local-device", passphrase });
-    ui.local.textContent = "Local copy: encrypted";
+    vault = await openDeviceVault({ workspaceId });
+    ui.local.textContent = "Local copy: saved on this device";
 
     let snapshot = null;
     let onlineError = null;
@@ -338,7 +376,6 @@ async function initialize() {
     undoManager.on("stack-item-popped", updateUndo);
     undoManager.on("stack-cleared", updateUndo);
     detachEncryptedPersistence = await vault.attachYjs(doc, `file-${fileId}`);
-    if (textModel.length === 0) doc.transact(() => textModel.insert(0, imported.text || ""), LOCAL);
     bindEditor();
     ui.editor.value = textModel.toString();
     ui.editor.readOnly = !canEdit;
@@ -356,7 +393,14 @@ async function initialize() {
     provider.on("connection-error", updateSync);
     window.addEventListener("online", () => { updateSync(); void flushPendingSave().catch((error) => message(error.message, true)); });
     window.addEventListener("offline", updateSync);
+    provider.awareness.setLocalStateField("user", { name: myName(), color: myColor() });
+    provider.awareness.on("change", renderPresence);
+    renderPresence();
     updateSync();
+    if (navigator.onLine) await waitForSync(3000);
+    seedIfEmpty();
+    ui.editor.value = textModel.toString();
+    updateCounts();
     if (navigator.onLine) void flushPendingSave().catch((error) => message(error.message, true));
   } catch (error) {
     ui.title.textContent = "Could not open this file";

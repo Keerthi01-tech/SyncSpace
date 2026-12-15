@@ -217,12 +217,16 @@ function importXlsx(bytes) {
       const value = xmlTextValues(cell.body, "v")[0] ?? "";
       const type = cell.attrs.t;
       let result = type === "s" ? (sharedStrings[Number(value)] ?? "") : type === "inlineStr" ? xmlTextValues(cell.body, "t").join("") : type === "b" ? (value === "1" ? "TRUE" : "FALSE") : value;
-      if (formula) result = `=${formula}${value !== "" ? ` [value: ${result}]` : ""}`;
+      if (formula) {
+        // Keep simple formulas the editor can write back; otherwise show the saved value so export never writes junk text.
+        const supported = /^(SUM|AVERAGE|COUNT|MIN|MAX)\([A-T](?:[1-9]|[1-4][0-9]|50):[A-T](?:[1-9]|[1-4][0-9]|50)\)$/i.test(formula);
+        result = supported ? `=${formula}` : (value !== "" ? result : `=${formula}`);
+      }
       cells[col] = result;
     }
     rows.push(cells);
   }
-  const text = rows.map((row) => row.map((v) => String(v ?? "")).join("\t")).join("\n");
+  const text = rows.map((row) => row.map((v) => String(v ?? "")).join("\t").replace(/\t+$/, "")).join("\n").replace(/\n+$/, "");
   return { kind: "spreadsheet", title: sheetEntry.attrs.name || "Imported spreadsheet", text, warnings: [OFFICE_WARNING, "Only the first worksheet is imported; formulas are shown as text with cached values when available."] };
 }
 
@@ -236,7 +240,7 @@ async function importDocx(bytes) {
     // extractRawText reads content only; never injects imported HTML into the application.
     const input = typeof window === "undefined" ? { buffer: bytes } : { arrayBuffer };
     const result = await mammoth.extractRawText(input);
-    return { kind: "document", title: "Imported document", text: result.value || "", warnings: [OFFICE_WARNING, ...(result.messages || []).map((message) => message.message)] };
+    return { kind: "document", title: "Imported document", text: String(result.value || "").replace(/\r?\n\r?\n/g, "\n").replace(/\n+$/, ""), warnings: [OFFICE_WARNING, ...(result.messages || []).map((message) => message.message)] };
   } catch (error) {
     if (error.message?.includes("password") || error.message?.includes("encrypted")) throw new Error("This DOCX is encrypted. Remove its password and try again.");
     if (error.message?.includes("DOCX")) throw error;
