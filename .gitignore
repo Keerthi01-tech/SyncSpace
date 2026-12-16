@@ -16,3 +16,8 @@ backend/.env
 Thumbs.db
 .vscode/
 .idea/
+
+node_modules/
+backend/public/
+backend/data/
+.env
