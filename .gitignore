@@ -1,23 +1,20 @@
-# Node dependencies and build outputs
-**/node_modules/
-**/dist/
+# Dependencies and build output
+node_modules/
+dist/
 backend/public/
 
-# Local database and environment configuration
+# Local database, vault and secrets
 backend/data/
-backend/.env
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+.env
+.env.*
+!.env.example
 
-# Logs and OS/editor files
+# Logs and editor/OS files
 *.log
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-node_modules/
-backend/public/
-backend/data/
-.env

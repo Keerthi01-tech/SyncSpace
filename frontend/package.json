@@ -1,5 +1,8 @@
 {
-  "name": "synspace",
+  "name": "syncspace-frontend",
+  "description": "SyncSpace web interface: whiteboard, spreadsheet, documents, slides and files",
+  "license": "MIT",
+  "engines": { "node": ">=22.13.0" },
   "version": "0.0.0",
   "private": true,
   "type": "module",

@@ -1,150 +1,392 @@
-# COLLABSPACE
+<h1 align="center">SyncSpace</h1>
 
-COLLABSPACE is a local-first team collaboration prototype that combines the existing SyncSpace whiteboard with authenticated workspaces, a lightweight collaborative spreadsheet, an encrypted-at-rest file vault, and an activity dashboard. Workspace links do not grant access by themselves: users need an account and active membership.
+<p align="center">
+  <b>A private, invite-only team workspace: whiteboard, spreadsheet, documents, presentations and an encrypted file vault.<br>
+  Edits feel instant, work offline and merge cleanly.</b>
+</p>
 
-The project is intended for learning, review, and trusted-network testing. It is not an enterprise-ready service and does not promise zero latency, zero errors, or zero data loss.
+<p align="center">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-22.13+-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Express" src="https://img.shields.io/badge/Express-API-000000?logo=express&logoColor=white">
+  <img alt="Yjs" src="https://img.shields.io/badge/Yjs-CRDT-7c5cff">
+  <img alt="PixiJS" src="https://img.shields.io/badge/PixiJS-Canvas-e72264">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-Frontend-646CFF?logo=vite&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
+</p>
 
-## Implemented features
+<p align="center">
+  Collaborate live &nbsp;·&nbsp; Keep working offline &nbsp;·&nbsp; Control who gets in &nbsp;·&nbsp; Know who changed what
+</p>
 
-- **Accounts and workspace access:** password-hashed accounts, server-side sessions in HttpOnly cookies, first-account bootstrap, single-use expiring invitations, and Owner, Editor, and Viewer roles. After the first account is created, new accounts require an invitation.
-- **Whiteboard:** the existing PixiJS board remains available with notes, shapes, text, connectors, freehand drawing, selection, zoom, presence, and per-user undo/redo. It exports PNG, downloads a one-page rasterized PDF of the complete board, and offers browser Print / Save as PDF. Server write paths check current membership and role. Edit attribution is based on the authenticated session rather than a submitted user ID.
-- **Sheets:** a Yjs-synchronized 50-row by 20-column grid with local IndexedDB persistence, cell editing, copy/paste, undo/redo, and `SUM`, `AVERAGE`, `COUNT`, `MIN`, and `MAX` over rectangular ranges. CSV export evaluates recognized formulas and escapes formula-like text. CSV import replaces the sheet after confirmation, with a 1 MB import limit and the same 50-by-20 grid limit. XLSX export creates a one-tab Open XML workbook; PDF export downloads an A3 landscape PDF file. The latest authenticated editor is shown across the grid with colored cell-corner markers and on selection with edit time. Attribution is last-editor-only. Sheet edits also create batched audit events with cell references, not cell contents.
-- **Files Vault:** file versions are encrypted on the server with AES-256-GCM using a random data key per version. Workspace members, including Viewers, can list and download files. Successful downloads are recorded in the audit log. Editors and Owners can upload, restore versions, and delete files. The prototype accepts files up to 10 MB.
-- **Workspace dashboard:** member roles, invitation links, recent audit activity, online presence, and daily activity counts. Activity labels include sheet edits, file downloads, and shared-document edits. Owners can change roles, remove members, and revoke pending invitations. Owners can download a PDF of up to the 200 most recent audit events.
-- **Collaboration and recovery:** Yjs/WebSocket synchronization, browser-local persistence, SQLite-backed state, adaptive presence scheduling, performance telemetry, and recovery diagnostics. Document updates are not intentionally queued behind the low-priority presence scheduler.
+<p align="center">
+  <img src="docs/images/landing.png" alt="SyncSpace landing page" width="900">
+</p>
 
-The app applies edits locally first for responsive interaction. Network delivery, remote visibility, and durable server persistence still depend on connectivity and the running server. A “local edit” time is not an end-to-end network latency guarantee.
+---
 
-## Requirements
+## Table of contents
 
-- Node.js 22.13 or newer
-- npm
-- VS Code or another editor
+1. [About the project](#about-the-project)
+2. [Key features](#key-features)
+3. [Screenshots](#screenshots)
+4. [How it works](#how-it-works)
+5. [Using SyncSpace](#using-syncspace)
+6. [Tech stack](#tech-stack)
+7. [Project structure](#project-structure)
+8. [Getting started](#getting-started)
+9. [Deployment](#deployment)
+10. [Configuration](#configuration)
+11. [Testing](#testing)
+12. [Security notes](#security-notes)
+13. [Limitations and future work](#limitations-and-future-work)
+14. [Author](#author)
+15. [License and acknowledgements](#license-and-acknowledgements)
 
-## Start in development mode
+---
 
-Open the extracted project folder in VS Code. Use one terminal for the backend:
+## About the project
 
-If you are replacing an older SyncSpace folder, extract this complete project to a new folder first. Do not copy only the updated frontend or merge old backend files into it. Keep the older folder as a backup until the new copy runs successfully.
+Small teams often keep plans, budgets and files in public tools, then run into the same three problems. Boards slow down when many people edit at once, work done offline gets lost, and nobody can tell who changed what. SyncSpace is a single private application built around those three problems.
 
-```bash
+| The problem | The SyncSpace approach |
+|---|---|
+| Busy boards become slow | Every edit is applied on your own screen first and shared in the background, so it feels immediate. |
+| Offline work gets lost | Each browser keeps a full local copy. When you reconnect, everyone's changes are merged and nothing is overwritten. |
+| Nobody knows who changed what | Accounts, invite-only access, roles and an activity log that names the person behind every action. |
+
+A team signs up, creates a workspace, invites coworkers and works together across five tools. The whole system runs on one Node.js server with open-source components.
+
+---
+
+## Key features
+
+| Whiteboard | Spreadsheet | Documents and slides |
+|---|---|---|
+| Sticky notes, shapes, text and connectors | Shared 50 × 20 grid (A1:T50) | Rich-text documents with headings, lists and images |
+| Freehand pen, zoom and selection | `SUM`, `AVERAGE`, `COUNT`, `MIN`, `MAX` over ranges | Live word count |
+| Live cursors and presence | Copy / paste, undo / redo | Presentations with layouts and themes |
+| Per-user undo / redo | CSV import (up to 1 MB) | Duplicate and reorder slides |
+| Export to PNG and PDF | Export to CSV, XLSX and PDF | Export to PDF |
+| Every edit attributed to a signed-in user | Last editor shown on each cell | Shared live and available offline |
+
+| Files vault | Dashboard | Accounts and access |
+|---|---|---|
+| Uploads up to 10 MB | Who is online right now | Password-protected accounts |
+| Full version history per file | Edits-per-day chart | Invite-only: single-use, expiring links |
+| Download or restore any version | Complete activity log | Owner, Editor and Viewer roles |
+| AES-256-GCM encryption at rest | Manage roles, members and invitations | Roles enforced on the server, not just in the interface |
+| Every download recorded in the log | Audit log export to PDF (latest 200 events) | First account becomes the Owner |
+
+**Engineering highlights**
+
+The backend is organised into focused services, each with its own tests where applicable:
+
+| Module | Responsibility |
+|---|---|
+| `yjsWorkspaceManager` | Holds shared CRDT documents and persists their state |
+| `adaptiveSyncScheduler` | Adjusts how updates are sent to suit the connection |
+| `conflictDetectorService` | Detects and reports overlapping edits |
+| `intelligentSyncRecoveryEngine` | Helps clients recover after dropped connections |
+| `timeTravelHistoryService` | Keeps history so earlier states can be inspected |
+| `networkAwarePerformanceOptimizer` | Tunes behaviour for slow or unstable networks |
+| `fileVaultService` | Encrypted, versioned file storage |
+| `presenceService` | Who is online and where |
+| `authService` | Accounts, sessions and password hashing |
+
+---
+
+## Screenshots
+
+| Workspace dashboard | Whiteboard |
+|---|---|
+| ![Workspace dashboard](docs/images/dashboard.png) | ![Whiteboard](docs/images/whiteboard.png) |
+| *Members, invitations and the activity log* | *Notes, connectors and live cursors* |
+
+| Spreadsheet | Document |
+|---|---|
+| ![Spreadsheet](docs/images/sheet.png) | ![Document](docs/images/document.png) |
+| *Shared grid with formulas and last-editor labels* | *Rich-text document edited together* |
+
+| Presentation | Files vault |
+|---|---|
+| ![Presentation](docs/images/slides.png) | ![Files vault](docs/images/files.png) |
+| *Slide editor with themes* | *Encrypted files with version history* |
+
+---
+
+## How it works
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser
+        UI["PixiJS and HTML interface"]
+        DOC["Yjs shared document"]
+        IDB[("IndexedDB local copy")]
+        UI --> DOC --> IDB
+    end
+    subgraph Server["Node.js server"]
+        API["Express API: accounts, roles, invitations"]
+        WS["WebSocket sync"]
+        SVC["Sync, presence and recovery services"]
+    end
+    DB[("SQLite: accounts, workspaces, shared state, audit log")]
+    VAULT[("Encrypted file vault, AES-256-GCM")]
+
+    DOC <-->|live updates| WS
+    UI -->|HTTPS requests| API
+    API --> DB
+    WS --> SVC --> DB
+    API --> VAULT
+```
+
+### What happens when the connection drops
+
+```mermaid
+sequenceDiagram
+    participant A as Asha
+    participant S as Server
+    participant R as Ravi
+    A->>S: Edit the same note (live)
+    R->>S: Edit the same note (live)
+    Note over R: Ravi goes offline
+    R->>R: Keeps typing, saved in his browser
+    A->>S: Keeps editing
+    Note over R: Ravi reconnects
+    R->>S: Sends offline changes
+    S-->>A: Merged result
+    S-->>R: Merged result
+    Note over A,R: Both edits are kept, nothing is overwritten
+```
+
+### Step by step
+
+1. The user types or draws. The page **applies the edit locally first**, so it feels immediate.
+2. The change is stored in a **CRDT (Yjs)**, a data structure designed so that edits made in any order always combine into the same result.
+3. Updates travel to the server and other collaborators over **WebSockets**.
+4. The browser saves a copy in **IndexedDB**, so work survives a dropped connection or a closed tab.
+5. On reconnect, everyone's changes are **merged**. Undo reverses only the current user's own changes.
+6. The server persists shared state in **SQLite**, checks the user's **role on every request and live connection**, and writes each action to the **audit log**.
+7. Uploaded files are **encrypted with AES-256-GCM** before they are written to disk.
+
+---
+
+## Using SyncSpace
+
+1. **Create the first account.** The first account registered becomes the **Owner**.
+2. **Create a workspace.** A workspace is the private home of one team or project.
+3. **Invite people.** In the dashboard, create an invitation, choose **Editor** or **Viewer**, and share the link. Each link works once and expires.
+4. **Collaborate.** Invited people open the link, create an account or sign in, and join the workspace.
+
+| Capability | Owner | Editor | Viewer |
+|---|:-:|:-:|:-:|
+| View and download | ✓ | ✓ | ✓ |
+| Edit boards, sheets, documents and slides | ✓ | ✓ | |
+| Upload and restore files | ✓ | ✓ | |
+| Invite and remove members | ✓ | | |
+| Change roles | ✓ | | |
+
+A workspace link alone never grants access. A person needs an account and an active invitation or membership.
+
+---
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Frontend | HTML, CSS, JavaScript, Vite, PixiJS |
+| Exports and file handling | jsPDF, pdf-lib, pdf.js, fflate, mammoth |
+| Real-time sync | Yjs (CRDT), y-websocket, WebSockets |
+| Offline support | IndexedDB (y-indexeddb), service worker |
+| Backend | Node.js 22.13+, Express, ws |
+| Database | SQLite |
+| Security | scrypt password hashing, session cookies, AES-256-GCM file encryption |
+| Tooling | npm, Git, GitHub |
+
+---
+
+## Project structure
+
+```
+SyncSpace/
+├── backend/
+│   ├── src/
+│   │   ├── server.js            entry point
+│   │   ├── app.js               Express application
+│   │   ├── config.js            environment configuration
+│   │   ├── routes/              REST API
+│   │   ├── services/            auth, workspaces, file vault, presence,
+│   │   │                        sync scheduling, conflicts, recovery, history
+│   │   ├── ws/                  WebSocket servers
+│   │   ├── db/                  database setup
+│   │   └── utils/               ids, clock, validation
+│   ├── test/                    automated backend tests
+│   └── .env.example             configuration template
+├── frontend/
+│   ├── *.html                   pages: landing, auth, workspace, whiteboard,
+│   │                            sheets, documents, slides, files, offline
+│   ├── src/                     application code and styles
+│   ├── public/                  favicon, icons, service worker
+│   └── test/                    automated frontend tests
+├── docs/images/                 README screenshots
+├── LICENSE
+└── README.md
+├── datasets/                    optional demo data used to seed sample workspaces
+```
+
+---
+
+## Getting started
+
+**Requirements:** Node.js 22.13 or newer, npm and Git.
+
+```powershell
+git clone https://github.com/Keerthi01-tech/SyncSpace.git
+cd SyncSpace
+```
+
+**Terminal 1: backend**
+
+```powershell
 cd backend
 npm ci
 npm start
 ```
 
-Use a second terminal for the frontend:
+**Terminal 2: frontend**
 
-```bash
+```powershell
 cd frontend
 npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173>. Vite proxies API and WebSocket traffic to the backend on port 1234. The health check is <http://localhost:1234/api/health>.
+Open <http://localhost:5173>. The backend listens on port 1234, and its health check is at <http://localhost:1234/api/health>.
 
-On the first visit, create the first account. That account is the initial Owner for workspaces it creates. Keep the display-name field empty until you type a name; **“Eg: Panda” is a gray placeholder, not a default name**. Create a workspace in the dashboard and use its invitation controls to invite teammates.
+### Local network (LAN) mode
 
-To join, send a teammate the invitation URL. It expires and can be redeemed once. A room code or workspace ID is not a substitute for an invitation. Existing accounts can sign in from the invitation page to accept an invitation.
-
-## Run on Windows PowerShell
-
-From the extracted folder, start the backend:
+Build the frontend so the backend serves the whole application from one address:
 
 ```powershell
-cd .\backend
+cd frontend
+npm ci
+npm run build
+cd ..\backend
 npm ci
 npm start
 ```
 
-In a second PowerShell window:
+Other devices on the same network open `http://<HOST-IP>:1234` (find the address with `ipconfig`). Create invitations while the dashboard is open on that same address, not on `localhost`, otherwise the links will not work on other devices. Allow inbound TCP port 1234 on a private network if required. This mode is meant for local testing and should not be exposed directly to the public internet.
+
+### Troubleshooting
+
+| Problem | Resolution |
+|---|---|
+| Install or startup fails | Check `node --version`. It must be 22.13 or newer. |
+| An invitation link does not open for others | The link contains `localhost`. Create it from the dashboard opened on the host's real address. |
+| Port already in use | Stop the conflicting program or change the port in `backend/.env`. |
+| Stored files cannot be opened | The vault key was lost or changed. Keep `backend/data/` and the key together. |
+
+---
+
+## Deployment
+
+SyncSpace is a stateful server application. It keeps a SQLite database and an encrypted file vault on disk, and it holds long-lived WebSocket connections. A host therefore needs to run one continuous Node.js process, provide **persistent storage** for `backend/data/`, and serve the app over **HTTPS**. Serverless platforms such as Vercel and Netlify do not meet these requirements.
+
+**Build command**
+
+```bash
+cd frontend && npm ci && npm run build && cd ../backend && npm ci
+```
+
+**Start command**
+
+```bash
+cd backend && npm start
+```
+
+**Generate the file-encryption key** and store it securely. Without it, uploaded files cannot be recovered.
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+| Hosting option | Notes |
+|---|---|
+| Self-hosted server or VM | Full control and a persistent disk. Put a reverse proxy or tunnel with HTTPS in front. |
+| Platform with persistent disks | Mount the volume at `backend/data`. |
+| Free tiers with ephemeral filesystems | Data is lost on restart, redeploy or idle spin-down. Suitable only for short evaluations with sample data. |
+
+The first account created becomes the Owner, so register it immediately after the service starts and before the address is shared.
+
+---
+
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `NODE_ENV` | Set to `production` for deployments. |
+| `COOKIE_SECURE` | Set to `true` when served over HTTPS. |
+| `COLLAB_FILE_ENCRYPTION_KEY` | 64 hexadecimal characters (32 random bytes) used to encrypt uploaded files. |
+
+Further options, such as the port, database path and cross-origin allowlist, are documented in `backend/.env.example`. Copy it to `backend/.env` for local changes.
+
+**Backups.** Automatic backups are not provided. Back up the SQLite database, the encrypted `backend/data/vault` directory and the encryption key together.
+
+---
+
+## Testing
 
 ```powershell
-cd .\frontend
-npm ci
-npm run dev
-```
-
-Open <http://localhost:5173>.
-
-## Test with several devices on the same Wi-Fi
-
-For a LAN test, build the frontend and let the backend serve it from the same host and port. On the host computer:
-
-```bash
-cd frontend
-npm ci
-npm run build
-cd ../backend
-npm ci
-npm start
-```
-
-On Windows, replace the directory changes with quoted PowerShell paths if the extracted folder name contains spaces. The server listens on `0.0.0.0:1234` by default. Find the host computer’s active Wi-Fi IPv4 address with `ipconfig`, then open `http://<HOST-LAN-IP>:1234` on each device. For example, if the host address is `172.16.130.126`, use `http://172.16.130.126:1234`.
-
-All devices must use that same LAN address, not `localhost`. Sign in with a separate account on each device. The Owner creates an invitation from the dashboard and sends the resulting URL. Create the invitation while the dashboard itself is open using the host’s LAN address; otherwise the generated invitation may contain `localhost`, which points each teammate to their own computer. Allow inbound TCP port 1234 through the host firewall on a private network if needed. Guest Wi-Fi, VPNs, or router isolation can block device-to-device connections.
-
-This mode is for local testing. Do not port-forward the server to the public internet.
-
-## Build and test
-
-Build the frontend:
-
-```bash
-cd frontend
-npm ci
-npm run build
-```
-
-The build is written to `backend/public`. Start `npm start` from `backend` to serve the built pages and API from one origin. The frontend test suite checks CSV parsing, XLSX package structure, and generated Sheet PDF bytes:
-
-```bash
-cd frontend
-npm ci
-npm test
-```
-
-Run the backend tests:
-
-```bash
 cd backend
-npm ci
+npm test
+
+cd ..\frontend
 npm test
 ```
 
-The current backend suite contains 24 passing tests. It covers legacy whiteboard and Yjs regressions, collaboration/recovery behavior, authenticated access, invite redemption, Viewer write denial, trusted actor attribution, sheet-cell attribution, file-download audit entries, encrypted file versioning and tamper detection, and authenticated Yjs connections. The frontend suite contains four passing tests. Browser-level interaction coverage for Sheets, Files, the dashboard, and canvas PDF capture remains limited.
+The backend suites cover authentication and access control, invitations, Viewer write denial, edit attribution, encrypted file versioning with tamper detection, the Yjs synchronisation path, performance features and authenticated live connections. The frontend suites cover co-editing utilities and file-format conversion. Browser-level interface testing is limited.
 
-## Data and encryption configuration
+---
 
-Local runtime data is written under `backend/data/`. That directory is not part of the source archive. Keep this directory on persistent storage in any deployment that must retain accounts, workspace content, or files. During development, the server creates a private local vault key at `backend/data/.vault-development-key`. Deleting or losing that key makes previously stored vault files unreadable.
+## Security notes
 
-For a production-mode startup, set `NODE_ENV=production` and provide `COLLAB_FILE_ENCRYPTION_KEY` as 64 hexadecimal characters representing 32 random bytes. Set `COOKIE_SECURE=true` when serving over HTTPS. Keep the encryption key outside the database and file store. Back up the SQLite database, encrypted `backend/data/vault` directory, and key together. This prototype does not provide key rotation or automatic backups. Losing the production key makes stored files unreadable; losing the SQLite database or vault directory can cause data loss. A free host with ephemeral storage, including a Render deployment without a persistent disk, can lose accounts and files when its instance is restarted or replaced. Configure persistent storage before using it for data that must remain available.
+- **Server-side access control.** Roles are checked on every request and live connection. A link alone never grants access.
+- **Credentials.** Passwords are hashed with scrypt, and sign-in attempts are rate-limited.
+- **Accountability.** Invitations, role changes, edits, uploads and downloads are logged with the user's name.
+- **File encryption.** Uploaded files are encrypted at rest. This is not end-to-end encryption: the server holds the key and decrypts files for authorized downloads.
+- **Other data.** Boards, sheets and documents are not encrypted at rest in SQLite or in the browser's IndexedDB.
+- **Maturity.** The project has not been independently security reviewed. Use sample data until the deployment, keys and backups have been assessed.
 
-For local development, copy `backend/.env.example` to `backend/.env` if you need to change the port, database path, or cross-origin allowlist. Same-origin LAN access is supported when the app is served directly from the backend.
+---
 
-## What this prototype does not provide
+## Limitations and future work
 
-- **Not end-to-end encryption:** uploaded file bytes are encrypted at rest, but the server holds or loads the key and can decrypt them for authorized downloads. File names and metadata are not encrypted. Whiteboard and Sheets state is stored without at-rest encryption in SQLite and browser IndexedDB.
-- **Not production identity management:** there is no email verification, password reset, two-factor sign-in, SSO, centralized identity provider, organization policy engine, sign-out-other-devices control, or durable distributed session store.
-- **Not a hardened public service:** deployment still needs HTTPS, secure secret management, backups and restore drills, monitoring, rate limiting, abuse controls, dependency review, CSRF/XSS review, malware scanning, and incident response.
-- **Not a full spreadsheet:** the grid is fixed at 50 by 20 (A1:T50), formula support is narrow, and there is no XLSX import, multiple tabs, formatting, charts, comments, or per-cell history. CSV import is limited to 1 MB and the same grid size. Attribution shows the latest editor, not a complete revision history.
-- **Files remain a basic vault:** uploaded files download in their original format. There are no folders, in-app file previews, per-file permissions, share links, or confidentiality labels. Arbitrary file-to-PDF conversion is not implemented.
-- **Audit tools are limited:** the PDF export includes at most 200 recent events. Audit filters, scheduled or automatic backups, and a restore workflow are not implemented.
-- **No at-rest encryption for board or Sheets data:** only uploaded file bytes are encrypted at rest by the server-side vault. Board and Sheets data is not encrypted at rest in SQLite or browser IndexedDB. This is not end-to-end encryption.
-- **Not guaranteed zero-latency or zero-loss collaboration:** local input is applied before network round trips, but remote synchronization and server persistence can be delayed or interrupted. IndexedDB helps preserve local work; it is not a backup service.
-- **SQLite is for the prototype’s single-host use:** horizontal scaling, high availability, object storage, and production-grade retention/restore procedures are not configured.
+**Limitations**
 
-The server-side encryption and access controls are useful prototype building blocks, not a security certification or a claim that confidential company data is safe on an unreviewed deployment.
+- No email verification, password reset, two-factor authentication or single sign-on.
+- Not a hardened public service: it still needs HTTPS hardening, monitoring, tested backup and restore procedures, abuse controls and a dependency review.
+- SQLite targets a single host, with no horizontal scaling or high availability.
+- The spreadsheet is fixed at 50 × 20 with a small formula set, and has no charts, multiple tabs or per-cell history.
+- The file vault is basic: no folders, previews, per-file permissions or share links.
+- The audit export is limited to the 200 most recent events and has no filters.
+- Edits appear instantly on the local screen, but delivery to collaborators depends on connectivity and the server. Zero latency and zero data loss are not guaranteed.
 
-## Project layout
+**Future work:** two-factor authentication, email invitations and password reset, automatic backups with a restore workflow, a managed database and object storage for files, audit-log filters, file folders and previews, and an independent security review.
 
-```text
-collabspace/
-├── frontend/   # Vite UI, SyncSpace whiteboard, Sheets, Files, workspace dashboard
-├── backend/    # Express API, authentication, WebSockets, SQLite services and tests
-├── datasets/   # Supplied source and synthetic project datasets with documentation
-├── README.md
-└── COLLABSPACE_V2_ROADMAP.md
-```
+---
 
-Review the attribution, provenance, and license documents under `datasets/03_documentation/` before reusing or redistributing dataset material.
+## Author
+
+Keerthi Shri G, second-year Computer Science and Engineering student.
+GitHub: [@Keerthi01-tech](https://github.com/Keerthi01-tech)
+
+---
+
+## License and acknowledgements
+
+Released under the [MIT License](LICENSE).
+
+Built with [Yjs](https://yjs.dev), [PixiJS](https://pixijs.com), [Express](https://expressjs.com), [Vite](https://vitejs.dev) and SQLite.
