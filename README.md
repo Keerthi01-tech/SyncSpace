@@ -123,24 +123,11 @@ The backend is organised into focused services, each with its own tests where ap
   <img src="docs/images/architecture.png" alt="SyncSpace architecture: inputs, frontend, backend, storage and outputs" width="100%">
 </p>
 
-### What happens when the connection drops
+### Workflow
 
-```mermaid
-sequenceDiagram
-    participant A as Asha
-    participant S as Server
-    participant R as Ravi
-    A->>S: Edit the same note (live)
-    R->>S: Edit the same note (live)
-    Note over R: Ravi goes offline
-    R->>R: Keeps typing, saved in his browser
-    A->>S: Keeps editing
-    Note over R: Ravi reconnects
-    R->>S: Sends offline changes
-    S-->>A: Merged result
-    S-->>R: Merged result
-    Note over A,R: Both edits are kept, nothing is overwritten
-```
+<p align="center">
+  <img src="docs/images/workflow.png" alt="SyncSpace workflow: sign up, create a workspace, invite, collaborate, work offline, merge, store securely, trace and export" width="100%">
+</p>
 
 ### Step by step
 
