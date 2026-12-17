@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1600" height="1060" fill="#ffffff"/>
+<g transform="translate(400,64) rotate(12)"><rect x="-22" y="-22" width="44" height="44" rx="11" fill="#7c5cff" stroke="#1b1b1f" stroke-width="4"/></g>
+<path d="M388 64 L398 74 L414 54" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="82" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="60" font-weight="900" fill="#1b1b1f" text-anchor="start" >SyncSpace</text>
+<text x="448" y="112" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="19" font-weight="500" fill="#55555f" text-anchor="start" >Private team workspace · real-time sync · offline merge · encrypted files</text>
+<line x1="1180" y1="30" x2="1180" y2="112" stroke="#1b1b1f" stroke-width="3"/>
+<text x="1204" y="62" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="600" fill="#1b1b1f" text-anchor="start" >Collaborate live, even offline.</text>
+<text x="1204" y="92" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="21" font-weight="600" fill="#1b1b1f" text-anchor="start" >Every change merged and traced.</text>
+<rect x="30" y="150" width="360" height="860" rx="22" fill="#e3f6f7" stroke="#14919b" stroke-width="3"/>
+<g transform="translate(50,166)">
+<rect width="38" height="38" rx="10" fill="#14919b"/>
+<path d="M19 8 V22 M13 16 L19 22 L25 16 M10 29 H28" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="100" y="192" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="26" font-weight="800" fill="#1b1b1f" text-anchor="start" >Users &amp; Inputs</text>
+<text x="100" y="214" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="400" fill="#55555f" text-anchor="start" >What people bring into SyncSpace</text>
+<rect x="50" y="250" width="320" height="172" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="66" y="281" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >Accounts &amp; Invitations</text>
+<circle cx="70" cy="305" r="3.2" fill="#14919b"/>
+<text x="82" y="310" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Sign up and sign in</text>
+<circle cx="70" cy="328" r="3.2" fill="#14919b"/>
+<text x="82" y="333" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >First account becomes Owner</text>
+<circle cx="70" cy="351" r="3.2" fill="#14919b"/>
+<text x="82" y="356" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Single-use invitation links</text>
+<circle cx="70" cy="374" r="3.2" fill="#14919b"/>
+<text x="82" y="379" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Roles: Owner, Editor, Viewer</text>
+<rect x="50" y="438" width="320" height="172" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="66" y="469" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >Live Edits</text>
+<circle cx="70" cy="493" r="3.2" fill="#14919b"/>
+<text x="82" y="498" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Whiteboard notes, shapes, pen</text>
+<circle cx="70" cy="516" r="3.2" fill="#14919b"/>
+<text x="82" y="521" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Spreadsheet cells and formulas</text>
+<circle cx="70" cy="539" r="3.2" fill="#14919b"/>
+<text x="82" y="544" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Documents and slides</text>
+<circle cx="70" cy="562" r="3.2" fill="#14919b"/>
+<text x="82" y="567" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Cursor and presence signals</text>
+<rect x="50" y="626" width="320" height="172" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="66" y="657" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >Offline Edits</text>
+<circle cx="70" cy="681" r="3.2" fill="#14919b"/>
+<text x="82" y="686" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Typed with no connection</text>
+<circle cx="70" cy="704" r="3.2" fill="#14919b"/>
+<text x="82" y="709" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Saved in the browser</text>
+<circle cx="70" cy="727" r="3.2" fill="#14919b"/>
+<text x="82" y="732" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Survives a closed tab</text>
+<circle cx="70" cy="750" r="3.2" fill="#14919b"/>
+<text x="82" y="755" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Queued until reconnect</text>
+<rect x="50" y="814" width="320" height="172" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="66" y="845" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >File Uploads</text>
+<circle cx="70" cy="869" r="3.2" fill="#14919b"/>
+<text x="82" y="874" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Files up to 10 MB</text>
+<circle cx="70" cy="892" r="3.2" fill="#14919b"/>
+<text x="82" y="897" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >A new version on every upload</text>
+<circle cx="70" cy="915" r="3.2" fill="#14919b"/>
+<text x="82" y="920" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Encrypted before storage</text>
+<circle cx="70" cy="938" r="3.2" fill="#14919b"/>
+<text x="82" y="943" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >CSV import up to 1 MB</text>
+<rect x="1210" y="150" width="360" height="860" rx="22" fill="#fde9f4" stroke="#c2368f" stroke-width="3"/>
+<g transform="translate(1230,166)">
+<rect width="38" height="38" rx="10" fill="#c2368f"/>
+<path d="M10 20 L17 27 L29 12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1280" y="192" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="26" font-weight="800" fill="#1b1b1f" text-anchor="start" >Outputs &amp; Features</text>
+<text x="1280" y="214" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="400" fill="#55555f" text-anchor="start" >What the team gets back</text>
+<rect x="1230" y="250" width="320" height="172" rx="14" fill="#fff8fc" stroke="#ee9fcf" stroke-width="2"/>
+<text x="1246" y="281" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#a3227a" text-anchor="start" >Live Collaboration</text>
+<circle cx="1250" cy="305" r="3.2" fill="#c2368f"/>
+<text x="1262" y="310" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Edits appear instantly on screen</text>
+<circle cx="1250" cy="328" r="3.2" fill="#c2368f"/>
+<text x="1262" y="333" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Live cursors and presence</text>
+<circle cx="1250" cy="351" r="3.2" fill="#c2368f"/>
+<text x="1262" y="356" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Personal undo / redo</text>
+<circle cx="1250" cy="374" r="3.2" fill="#c2368f"/>
+<text x="1262" y="379" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Edits attributed to a user</text>
+<rect x="1230" y="438" width="320" height="172" rx="14" fill="#fff8fc" stroke="#ee9fcf" stroke-width="2"/>
+<text x="1246" y="469" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#a3227a" text-anchor="start" >Offline Merge</text>
+<circle cx="1250" cy="493" r="3.2" fill="#c2368f"/>
+<text x="1262" y="498" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Work continues offline</text>
+<circle cx="1250" cy="516" r="3.2" fill="#c2368f"/>
+<text x="1262" y="521" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Changes merge on reconnect</text>
+<circle cx="1250" cy="539" r="3.2" fill="#c2368f"/>
+<text x="1262" y="544" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Nothing is overwritten</text>
+<circle cx="1250" cy="562" r="3.2" fill="#c2368f"/>
+<text x="1262" y="567" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Undo reverses only your edits</text>
+<rect x="1230" y="626" width="320" height="172" rx="14" fill="#fff8fc" stroke="#ee9fcf" stroke-width="2"/>
+<text x="1246" y="657" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#a3227a" text-anchor="start" >Exports</text>
+<circle cx="1250" cy="681" r="3.2" fill="#c2368f"/>
+<text x="1262" y="686" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Whiteboard to PNG and PDF</text>
+<circle cx="1250" cy="704" r="3.2" fill="#c2368f"/>
+<text x="1262" y="709" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Sheets to CSV, XLSX and PDF</text>
+<circle cx="1250" cy="727" r="3.2" fill="#c2368f"/>
+<text x="1262" y="732" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Documents and slides to PDF</text>
+<circle cx="1250" cy="750" r="3.2" fill="#c2368f"/>
+<text x="1262" y="755" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Activity log to PDF</text>
+<rect x="1230" y="814" width="320" height="172" rx="14" fill="#fff8fc" stroke="#ee9fcf" stroke-width="2"/>
+<text x="1246" y="845" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#a3227a" text-anchor="start" >Accountability</text>
+<circle cx="1250" cy="869" r="3.2" fill="#c2368f"/>
+<text x="1262" y="874" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Activity log names the person</text>
+<circle cx="1250" cy="892" r="3.2" fill="#c2368f"/>
+<text x="1262" y="897" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Every download is logged</text>
+<circle cx="1250" cy="915" r="3.2" fill="#c2368f"/>
+<text x="1262" y="920" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >File versions can be restored</text>
+<circle cx="1250" cy="938" r="3.2" fill="#c2368f"/>
+<text x="1262" y="943" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Role-based access control</text>
+<rect x="440" y="150" width="720" height="250" rx="22" fill="#f1edff" stroke="#6d4fd1" stroke-width="3"/>
+<g transform="translate(460,166)">
+<rect width="38" height="38" rx="10" fill="#6d4fd1"/>
+<rect x="8" y="10" width="22" height="18" rx="3" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16 H30" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="510" y="194" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="26" font-weight="800" fill="#1b1b1f" text-anchor="start" >Frontend</text>
+<text x="628" y="194" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#55555f" text-anchor="start" >(Browser: Vite, HTML, CSS, JavaScript)</text>
+<rect x="460" y="222" width="216" height="166" rx="14" fill="#faf8ff" stroke="#a994f5" stroke-width="2"/>
+<text x="476" y="253" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#5638b8" text-anchor="start" >Workspace &amp; Auth</text>
+<circle cx="480" cy="277" r="3.2" fill="#6d4fd1"/>
+<text x="492" y="282" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Landing page, sign-in</text>
+<circle cx="480" cy="301" r="3.2" fill="#6d4fd1"/>
+<text x="492" y="306" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Dashboard, members</text>
+<circle cx="480" cy="325" r="3.2" fill="#6d4fd1"/>
+<text x="492" y="330" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Invitations and roles</text>
+<circle cx="480" cy="349" r="3.2" fill="#6d4fd1"/>
+<text x="492" y="354" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Activity log</text>
+<rect x="692" y="222" width="216" height="166" rx="14" fill="#faf8ff" stroke="#a994f5" stroke-width="2"/>
+<text x="708" y="253" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#5638b8" text-anchor="start" >Creative Tools</text>
+<circle cx="712" cy="277" r="3.2" fill="#6d4fd1"/>
+<text x="724" y="282" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Whiteboard (PixiJS)</text>
+<circle cx="712" cy="301" r="3.2" fill="#6d4fd1"/>
+<text x="724" y="306" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Spreadsheet</text>
+<circle cx="712" cy="325" r="3.2" fill="#6d4fd1"/>
+<text x="724" y="330" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Documents</text>
+<circle cx="712" cy="349" r="3.2" fill="#6d4fd1"/>
+<text x="724" y="354" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Presentations</text>
+<circle cx="712" cy="373" r="3.2" fill="#6d4fd1"/>
+<text x="724" y="378" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Files vault</text>
+<rect x="924" y="222" width="216" height="166" rx="14" fill="#faf8ff" stroke="#a994f5" stroke-width="2"/>
+<text x="940" y="253" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#5638b8" text-anchor="start" >Local Engine</text>
+<circle cx="944" cy="277" r="3.2" fill="#6d4fd1"/>
+<text x="956" y="282" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Yjs shared documents</text>
+<circle cx="944" cy="301" r="3.2" fill="#6d4fd1"/>
+<text x="956" y="306" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >IndexedDB local copy</text>
+<circle cx="944" cy="325" r="3.2" fill="#6d4fd1"/>
+<text x="956" y="330" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Service worker</text>
+<circle cx="944" cy="349" r="3.2" fill="#6d4fd1"/>
+<text x="956" y="354" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Edits applied first</text>
+<rect x="440" y="450" width="720" height="300" rx="22" fill="#e3f6f7" stroke="#14919b" stroke-width="3"/>
+<g transform="translate(460,466)">
+<rect width="38" height="38" rx="10" fill="#14919b"/>
+<rect x="8" y="9" width="22" height="8" rx="2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="21" width="22" height="8" rx="2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="13" r="1" fill="#fff"/><circle cx="13" cy="25" r="1" fill="#fff"/>
+</g>
+<text x="510" y="494" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="26" font-weight="800" fill="#1b1b1f" text-anchor="start" >Backend</text>
+<text x="636" y="494" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#55555f" text-anchor="start" >(Node.js, Express, WebSockets)</text>
+<rect x="460" y="526" width="216" height="212" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="476" y="557" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >REST API</text>
+<circle cx="480" cy="581" r="3.2" fill="#14919b"/>
+<text x="492" y="586" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Accounts and sessions</text>
+<circle cx="480" cy="609" r="3.2" fill="#14919b"/>
+<text x="492" y="614" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Invitations and roles</text>
+<circle cx="480" cy="637" r="3.2" fill="#14919b"/>
+<text x="492" y="642" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Role checks per request</text>
+<circle cx="480" cy="665" r="3.2" fill="#14919b"/>
+<text x="492" y="670" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >File upload / download</text>
+<circle cx="480" cy="693" r="3.2" fill="#14919b"/>
+<text x="492" y="698" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Audit log</text>
+<rect x="692" y="526" width="216" height="212" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="708" y="557" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >Live Sync</text>
+<circle cx="712" cy="581" r="3.2" fill="#14919b"/>
+<text x="724" y="586" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >WebSocket sync (Yjs)</text>
+<circle cx="712" cy="609" r="3.2" fill="#14919b"/>
+<text x="724" y="614" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Presence and cursors</text>
+<circle cx="712" cy="637" r="3.2" fill="#14919b"/>
+<text x="724" y="642" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Adaptive scheduler</text>
+<circle cx="712" cy="665" r="3.2" fill="#14919b"/>
+<text x="724" y="670" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Conflict detection</text>
+<circle cx="712" cy="693" r="3.2" fill="#14919b"/>
+<text x="724" y="698" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Offline recovery</text>
+<rect x="924" y="526" width="216" height="212" rx="14" fill="#f7fcfc" stroke="#6cc3ca" stroke-width="2"/>
+<text x="940" y="557" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#0d6f78" text-anchor="start" >Services</text>
+<circle cx="944" cy="581" r="3.2" fill="#14919b"/>
+<text x="956" y="586" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Yjs workspace manager</text>
+<circle cx="944" cy="609" r="3.2" fill="#14919b"/>
+<text x="956" y="614" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Encrypted file vault</text>
+<circle cx="944" cy="637" r="3.2" fill="#14919b"/>
+<text x="956" y="642" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Time-travel history</text>
+<circle cx="944" cy="665" r="3.2" fill="#14919b"/>
+<text x="956" y="670" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Network-aware tuning</text>
+<circle cx="944" cy="693" r="3.2" fill="#14919b"/>
+<text x="956" y="698" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Network simulator</text>
+<rect x="440" y="800" width="720" height="210" rx="22" fill="#e9e9f8" stroke="#3d3a8c" stroke-width="3"/>
+<g transform="translate(460,816)">
+<rect width="38" height="38" rx="10" fill="#3d3a8c"/>
+<ellipse cx="19" cy="11" rx="10" ry="4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11 V27 C9 30 29 30 29 27 V11 M9 19 C9 22 29 22 29 19" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="510" y="844" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="26" font-weight="800" fill="#1b1b1f" text-anchor="start" >Storage</text>
+<text x="616" y="844" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="16" font-weight="400" fill="#55555f" text-anchor="start" >(Persistent data on the server)</text>
+<rect x="460" y="872" width="333" height="124" rx="14" fill="#f7f7fd" stroke="#9a98d6" stroke-width="2"/>
+<text x="476" y="903" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#2f2c75" text-anchor="start" >SQLite Database</text>
+<circle cx="480" cy="927" r="3.2" fill="#3d3a8c"/>
+<text x="492" y="932" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Accounts, workspaces, roles</text>
+<circle cx="480" cy="950" r="3.2" fill="#3d3a8c"/>
+<text x="492" y="955" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Shared Yjs document state</text>
+<circle cx="480" cy="973" r="3.2" fill="#3d3a8c"/>
+<text x="492" y="978" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Invitations and audit log</text>
+<rect x="807" y="872" width="333" height="124" rx="14" fill="#f7f7fd" stroke="#9a98d6" stroke-width="2"/>
+<text x="823" y="903" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="18" font-weight="800" fill="#2f2c75" text-anchor="start" >Encrypted File Vault</text>
+<circle cx="827" cy="927" r="3.2" fill="#3d3a8c"/>
+<text x="839" y="932" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >AES-256-GCM encryption at rest</text>
+<circle cx="827" cy="950" r="3.2" fill="#3d3a8c"/>
+<text x="839" y="955" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Every file version is kept</text>
+<circle cx="827" cy="973" r="3.2" fill="#3d3a8c"/>
+<text x="839" y="978" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#2a2a33" text-anchor="start" >Integrity check on download</text>
+<line x1="800" y1="404" x2="800" y2="446" stroke="#6d4fd1" stroke-width="3" stroke-linecap="round"/>
+<polygon points="800.0,446.0 793.0,433.0 807.0,433.0" fill="#6d4fd1"/>
+<polygon points="800.0,404.0 807.0,417.0 793.0,417.0" fill="#6d4fd1"/>
+<text x="818" y="431" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="600" fill="#55555f" text-anchor="start" >HTTPS requests · WebSocket live sync</text>
+<line x1="800" y1="754" x2="800" y2="796" stroke="#3d3a8c" stroke-width="3" stroke-linecap="round"/>
+<polygon points="800.0,796.0 793.0,783.0 807.0,783.0" fill="#3d3a8c"/>
+<polygon points="800.0,754.0 807.0,767.0 793.0,767.0" fill="#3d3a8c"/>
+<text x="818" y="781" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="600" fill="#55555f" text-anchor="start" >Read / write saved data</text>
+<line x1="390" y1="290" x2="438" y2="290" stroke="#14919b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="438.0,290.0 425.0,297.0 425.0,283.0" fill="#14919b"/>
+<line x1="390" y1="620" x2="438" y2="620" stroke="#14919b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="438.0,620.0 425.0,627.0 425.0,613.0" fill="#14919b"/>
+<text x="416" y="455" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="600" fill="#55555f" text-anchor="middle" transform="rotate(-90 416 455)">Requests, edits and files</text>
+<line x1="1162" y1="290" x2="1208" y2="290" stroke="#c2368f" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1208.0,290.0 1195.0,297.0 1195.0,283.0" fill="#c2368f"/>
+<line x1="1162" y1="620" x2="1208" y2="620" stroke="#c2368f" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1208.0,620.0 1195.0,627.0 1195.0,613.0" fill="#c2368f"/>
+<text x="1186" y="455" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="600" fill="#55555f" text-anchor="middle" transform="rotate(-90 1186 455)">Results and status</text>
+<text x="800" y="1040" font-family="Inter, 'Segoe UI', Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="500" fill="#55555f" text-anchor="middle" >Roles (Owner · Editor · Viewer) are enforced by the server on every request and every live connection.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3MDgwMTM1Yi1lODgzLTRlMmItYTU3MC0xMzhjYTA5Y2U4NTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDxKdlh4uowAtoUjBF2RZhcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNWZjOGFkNC04Yzg2LTRiOGQtYjk4MC0xMTExZWVkZDA2MzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoDoS+fmlM7SoS9p6c9HcfEAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggNgNWKneVpfKgETiwvyB9cfCijXtTBZMAaJ18tGClhJGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF5GY4HhjqGZR6b3IollAswAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC5AW7Za9HnSk41ISdSBBVd7bOF3xCakFJGrjXrq/z+TZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GW7QZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjcwODAxMzViLWU4ODMtNGUyYi1hNTcwLTEzOGNhMDljZTg1OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA4ZmNlY2JiLTc0NjYtNGZjMi1hOTA4LWUxMDAxNDA0Y2UyZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA2A1Yqd5Wl8qAROLC/IH1x8KKNe1MFkwBonXy0YKWEkaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQMofeuVuMO5ImMG6x0uYxWksmr4kxATOfOdXz+dRGXiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggoaPtnO57msab/vkKIjs40YzBZA1B4a0TYgHsq4XwSbl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQF+H8y7i9teMOgOERk2vV3q4VyMZnpks6XTH8uGIPZHQxFklP2iebIVvJ9D2VWXpugzMVuWQvf4xlaRnLdkWGz8=</c2pa:manifest></metadata></svg>
