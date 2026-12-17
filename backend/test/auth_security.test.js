@@ -4,9 +4,11 @@ import WebSocket from 'ws';
 import * as Y from 'yjs';
 import { WebsocketProvider } from 'y-websocket';
 import { createStudioApp } from '../src/app.js';
+import os from 'node:os';
+import path from 'node:path';
 
 async function startSecureApp() {
-  const studio = createStudioApp({ dbPath: ':memory:', seed: false, fileVault: { dataDir: `/tmp/collabspace-test-${Date.now()}-${Math.random().toString(16).slice(2)}` } });
+  const studio = createStudioApp({ dbPath: ':memory:', seed: false, fileVault: { dataDir: path.join(os.tmpdir(), `collabspace-test-${Date.now()}-${Math.random().toString(16).slice(2)}`) } });
   await new Promise((resolve) => studio.server.listen(0, '127.0.0.1', resolve));
   const baseUrl = `http://127.0.0.1:${studio.server.address().port}`;
   return { ...studio, baseUrl };
